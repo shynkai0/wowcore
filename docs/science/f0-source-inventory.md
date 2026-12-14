@@ -150,3 +150,18 @@ F0 is not complete until:
 - A reviewer can reproduce the provenance chain from the cited source to each transcription.
 
 **Current F0 state:** source discovery and first-pass inventory completed; an initial event-level dataset batch and its SHA-256 manifest have been ingested. Full N50CH archive recovery, adjacent-frame capture, independent transcription review, and primary artifact verification remain pending.
+
+
+## 10. Event-level sequence analysis and high-resolution Ohio Memory record
+
+On 2026-12-14, the existing event-level CSV was parsed by channel. Channel 02 contains the exact six-token sequence `6EQUJ5` at printout times 22:15:35, 22:15:47, 22:15:59, 22:16:10, 22:16:22, and 22:16:34 EST. The decoded N50CH values are 6, 14, 26, 30, 19, and 5 respectively (A=10 through Z=35). This verifies the sequence within the CSV transcription, but does not constitute a cell-by-cell independent transcription of the scan image. See `docs/science/wow-signal-event-dataset-analysis.md`.
+
+A high-resolution Ohio History Connection record was identified separately from the previously known lower-resolution catalog item:
+
+- **Item 12429 — WOW! signal printout**, creator NAAPO; original file `AL07146.tif`; 181,641,836 bytes; IIIF dimensions 9048 × 6691.
+- IIIF manifest: https://ohiomemory.org/iiif/info/p267401coll32/12429/manifest.json
+- Full-resolution IIIF JPEG rendition: https://cdm16007.contentdm.oclc.org/iiif/2/p267401coll32:12429/full/full/0/default.jpg
+
+The previously cited item 5816 is a distinct object (`Om1496_1160821_001.tif`, 2646 × 2000, 760.133 KB) and is not the 181 MB record. BigEar.org also links a roughly 100 MB PNG, explicitly described as a scan of a later color copy of the original printout: https://bigear.org/wow-034_hires.png.
+
+**Acquisition status:** item 12429's metadata and IIIF endpoint are verified; the 181 MB TIFF and IIIF JPEG binary have not been downloaded or hashed in this execution. Do not mark the high-resolution image as ingested until its bytes, dimensions, SHA-256, and rights status are recorded. Ohio Memory's rights statement restricts online access to research purposes; redistribution permissions require review.
