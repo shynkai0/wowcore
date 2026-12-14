@@ -1,0 +1,44 @@
+{
+  "manifest_id": "wow-1977-6equj5",
+  "version": 1,
+  "evidence_class": "OBSERVED",
+  "dataset_type": "historical_quantized_intensity_transcription",
+  "title": "Wow! signal recorded sequence 6EQUJ5",
+  "event_date": "1977-08-15",
+  "observatory": "Ohio State University Big Ear Radio Observatory",
+  "recorded_sequence": "6EQUJ5",
+  "character_mapping": "0-9 => 0-9; A-Z => 10-35",
+  "class_indices": [6, 14, 26, 30, 19, 5],
+  "sampling": {
+    "nominal_interval_seconds": 12,
+    "interval_status": "DERIVED_FROM_HISTORICAL_DESCRIPTION",
+    "bin_start_offsets_seconds": [0, 12, 24, 36, 48, 60],
+    "bin_center_offsets_seconds": [6, 18, 30, 42, 54, 66],
+    "absolute_sample_timestamps": null
+  },
+  "quantization": {
+    "working_interval_rule": "[k, k+1)",
+    "status": "ASSUMPTION_REQUIRES_PRIMARY_DOCUMENTATION_CONFIRMATION",
+    "midpoint_values": [6.5, 14.5, 26.5, 30.5, 19.5, 5.5]
+  },
+  "frequency": {
+    "reported_mhz": 1420.4556,
+    "reported_uncertainty_mhz": 0.005,
+    "status": "REPORTED_HISTORICAL_VALUE_REQUIRES_SOURCE_CITATION"
+  },
+  "receiver": {
+    "recorded_channel": 2,
+    "feed_horn_response": "DUAL_HORN_INSTRUMENT_MODEL_REQUIRED"
+  },
+  "provenance": {
+    "source_ids": ["SRC-BE-001", "SRC-BE-002", "SRC-BE-003"],
+    "primary_scan_verified": false,
+    "raw_rf_iq_available": false,
+    "original_spectrogram_verified": false,
+    "notes": [
+      "This manifest is a provisional transcription and must not be treated as a verified archival digitization until the primary scan is captured and reviewed.",
+      "Class indices are not raw voltage or RF/IQ samples.",
+      "No phase, fine modulation, or spectral drift can be recovered from this sequence alone."
+    ]
+  }
+}
