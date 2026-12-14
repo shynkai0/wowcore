@@ -124,3 +124,12 @@ The catalog records and IIIF endpoints have been inspected and their metadata ex
 - Ohio Memory item 12429: institutional catalog record for a high-resolution archival image; metadata verified, binary not yet acquired.
 - BigEar.org high-resolution PNG: reproduction scan of a later color copy, per the hosting page.
 - Revised frequency, duration, flux, velocity, and coordinates: `DERIVED` values from the 2025 paper.
+
+
+## 8. Subsequent full-table audit and current project update
+
+A later audit read all 82 CSV observations and all 50 channel columns. The channel-02 sequence remains confirmed at data rows 58–63, with a peak token `U` (=30) at row 61. Across the full table, 76 row intervals are 12 seconds, four are 11 seconds, and one is 15 seconds. The full audit and the preliminary IDL SAVE structure check are documented in `docs/science/full-event-dataset-audit.md`.
+
+**Time-zone clarification:** the source printout labels its time field EST. In August 1977, Ohio civil time was EDT, so 22:16:06 EST on the printout corresponds to 23:16:06 EDT locally and 03:16:06 UTC on 1977-08-16. Preserve the printout's original EST label; store the EDT conversion as a separate derived field.
+
+**Flux-calibration update:** the 256 ± 63 Jy value above is the 2025 paper's estimate. The Arecibo Wow! project's data page, updated September 2026, now summarizes the peak flux density as exceeding 300 Jy. These values are successive project-derived interpretations, not values encoded directly by `6EQUJ5`. The event-level SAV README's `FLUX` field is described as assuming a 54 Jy maximum and must not be treated as the latest calibration without reconstructing its calibration model.
