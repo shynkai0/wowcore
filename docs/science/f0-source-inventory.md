@@ -165,3 +165,14 @@ A high-resolution Ohio History Connection record was identified separately from 
 The previously cited item 5816 is a distinct object (`Om1496_1160821_001.tif`, 2646 × 2000, 760.133 KB) and is not the 181 MB record. BigEar.org also links a roughly 100 MB PNG, explicitly described as a scan of a later color copy of the original printout: https://bigear.org/wow-034_hires.png.
 
 **Acquisition status:** item 12429's metadata and IIIF endpoint are verified; the 181 MB TIFF and IIIF JPEG binary have not been downloaded or hashed in this execution. Do not mark the high-resolution image as ingested until its bytes, dimensions, SHA-256, and rights status are recorded. Ohio Memory's rights statement restricts online access to research purposes; redistribution permissions require review.
+
+
+## 11. Full event-table audit and SAV structure check
+
+On 2026-12-14, WOW-001 completed a structural audit of all 82 CSV observations and 50 channel columns. Channel 02 contains `6EQUJ5` in data rows 58–63; the maximum token in the full CSV is `U` (=30) at row 61. The full table has 81 row transitions: 76 intervals of 12 seconds, four of 11 seconds, and one of 15 seconds. Blank channel cells remain blank and must not be interpreted as measured zeroes.
+
+The printout time field is labelled EST. Since Ohio observed daylight-saving time in August 1977, the archive label 22:16 EST corresponds to 23:16 local EDT; the UTC event date/time remains 1977-08-16 03:16:06 UTC. Preserve the original printed label and record the civil-time conversion separately.
+
+A preliminary embedded-string scan of the SAV file identified its IDL SAVE header and creation metadata (13 October 2024, creator `amendez`, IDL 9.0.0), plus fields including `SNR_PRINT`, `CFREQ`, `FLUX`, and frequency/coordinate arrays. The README documents `SNR`, `MJD`, and `LST`, but those names were not found in the preliminary string scan. This is not proof of absence; SciPy `readsav` is required to enumerate the actual binary contents and dimensions.
+
+The README states that its `FLUX` array assumes a maximum signal of 54 Jy. Do not use that legacy scale as the latest calibration: the 2025 paper reports 256 ± 63 Jy, while the Arecibo Wow! project page updated September 2026 summarizes the peak flux as exceeding 300 Jy. See `docs/science/full-event-dataset-audit.md` for methods, caveats, and the next validation steps.
