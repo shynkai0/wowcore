@@ -8,6 +8,7 @@ This is a starter register, not a completed literature review. Each source must 
 | SRC-BE-002 | Original Big Ear printout / archival scan associated with Jerry R. Ehman | Primary record for the `6EQUJ5` notation | Exact scan, archival location, page/region, and hash must be recorded before transcription is treated as verified |
 | SRC-BE-003 | Big Ear instrument and observing documentation | Receiver, feed-horn geometry, beam response, channelization, and observing cadence | Required to constrain the dual-horn model; source inventory incomplete |
 | SRC-LIT-001 | Kipping & Gray (2022), work discussing stochastic/intermittent technosignature scenarios | Context for evaluating intermittent signals | Bibliographic metadata, exact claims, and relevance must be verified before use |
+| SRC-OAI-001 | [OpenAI math repository](https://github.com/openai/math), including result 362 and its Lean formalization | Candidate mathematical reference for kinetic plasma PDEs; formal-methods precedent | Not evidence about the Wow! event. Result assumptions and formalization must be independently reviewed. See `docs/research/openai-open-source-assessment.md` |
 
 ## Source intake checklist
 
