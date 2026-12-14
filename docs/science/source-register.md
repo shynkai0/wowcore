@@ -20,6 +20,11 @@ This register tracks sources discovered and assessed for WOW-001. Discovery does
 | SRC-LIT-001 | Kipping & Gray (2022), stochastic/intermittent technosignature scenarios | Context for evaluating intermittency and the dual-horn non-detection | Bibliographic metadata identified in Arecibo Wow! II references; exact paper text and claims still require separate review. |
 | SRC-OAI-001 | [OpenAI math repository](https://github.com/openai/math), including result 362 and its Lean formalization | Candidate mathematical reference for kinetic plasma PDEs; formal-methods precedent | Not evidence about the Wow! event. Result assumptions and formalization require independent review. See `docs/research/openai-open-source-assessment.md`. |
 
+
+| SRC-BE-014 | [Ohio History Connection / Ohio Memory item 12429 — WOW! signal printout](https://www.ohiomemory.org/digital/collection/p267401coll32/id/12429) | High-resolution institutional archival image attributed to NAAPO; original file `AL07146.tif`, 181,641,836 bytes, IIIF 9048 × 6691 | Manifest and IIIF full-resolution JPEG endpoint verified. Binary not yet downloaded or hashed; catalog rights state online access for research purposes, so redistribution requires review. Do not confuse with item 5816, a separate 2646 × 2000 / 760.133 KB record. |
+| SRC-BE-015 | [BigEar.org high-resolution Wow! image](https://bigear.org/wow-034_hires.png) | Approximately 100 MB PNG scan of a color copy of the original printout | Hosting page explicitly describes it as a scan of a later color copy. Useful comparison source, not the institutional TIFF master. Binary not acquired or hashed. |
+| SRC-BE-016 | [Wow! event-level CSV analysis](wow-signal-event-dataset-analysis.md) | Programmatic extraction of channel-02 tokens `6EQUJ5` and comparison with the 2025 reanalysis | CSV sequence confirmed; independent image-based transcription remains pending. Values 6, 14, 26, 30, 19, 5 are decoded N50CH tokens, not Jy. |
+
 ## Source intake checklist
 
 - [ ] Capture canonical URL or archive/catalog identifier.
