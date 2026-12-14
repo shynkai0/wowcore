@@ -118,6 +118,26 @@ The raw/derived layout above is a proposal, not a claim that files have already 
 - [ ] Build an independent transcription protocol with double human review and disagreement tracking.
 - [ ] Update the 6EQUJ5 manifest only after the relevant archival page and its provenance are verified.
 
+
+
+## 9. Event-level dataset ingestion — completed initial batch
+
+On 2026-12-14, WOW-001 retrieved and copied the following files from the public repository `planetaryhablab/Ohio-SETI` into:
+
+`data/raw/ohio-seti-1977-08-15/`
+
+- `oseti_19770815_220410.jpg` — upstream scan of the Wow! printout (`OBSERVED`, archival scan derivative).
+- `oseti_19770815_220410.csv` — structured transcription (`DERIVED`).
+- `oseti_19770815_220410.txt` — text transcription (`DERIVED`).
+- `oseti_19770815_220410.extended.pdf` — extended tabular transcription (`DERIVED`).
+- `oseti_19770815_220410.sav` — IDL Save-format reanalysis (`DERIVED`).
+
+Attribution: PHL @ UPR Arecibo. Upstream declares CC BY 4.0. Source URLs, upstream Git blob IDs, byte sizes, and independently computed SHA-256 values are recorded in `data/raw/ohio-seti-1977-08-15/manifest.sha256.json`. The upstream files were copied byte-for-byte through GitHub's Git object API; destination Git blob IDs match the upstream blob IDs.
+
+Important limitation: this is the event-level dataset and one scan of the Wow! printout, **not** the full NAAPO N50CH 74-frame folder. The 74 frames, adjacent frames `013-411` and `013-412`, and broader August 13–17 sequence remain un-ingested. The event-level CSV/TXT/PDF/SAV products are transcriptions or reanalysis, not raw receiver voltage or RF/IQ samples.
+
+The dataset's upstream repository reports 82 observations, 50 channels, and the `6EQUJ5` sequence at row 59 (zero-indexed), channel 02. WOW-001 has not yet independently re-transcribed every cell against the scan.
+
 ## 8. F0 completion criteria
 
 F0 is not complete until:
@@ -129,4 +149,4 @@ F0 is not complete until:
 - All known conflicts, gaps, and access restrictions are recorded.
 - A reviewer can reproduce the provenance chain from the cited source to each transcription.
 
-**Current F0 state:** source discovery and first-pass inventory performed; archival file ingestion, hashing, and primary-scan verification remain pending.
+**Current F0 state:** source discovery and first-pass inventory completed; an initial event-level dataset batch and its SHA-256 manifest have been ingested. Full N50CH archive recovery, adjacent-frame capture, independent transcription review, and primary artifact verification remain pending.
