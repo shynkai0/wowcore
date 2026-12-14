@@ -1,14 +1,23 @@
-# Source register — initial
+# Source register — WOW-001
 
-This is a starter register, not a completed literature review. Each source must be checked, captured, and assigned a stable identifier before it supports a scientific conclusion.
+This register tracks sources discovered and assessed for WOW-001. Discovery does not imply that an underlying artifact has been acquired or verified. See `docs/science/f0-source-inventory.md` for the F0 provenance and access log.
 
 | ID | Source | Role | Status / limitations |
 |---|---|---|---|
-| SRC-BE-001 | [Big Ear / Wow! 30th anniversary material](https://bigear.org/Wow30th/wow30th.htm) | Historical overview and access point to archival material | To be inspected and cross-checked against original scans and technical documentation |
-| SRC-BE-002 | Original Big Ear printout / archival scan associated with Jerry R. Ehman | Primary record for the `6EQUJ5` notation | Exact scan, archival location, page/region, and hash must be recorded before transcription is treated as verified |
-| SRC-BE-003 | Big Ear instrument and observing documentation | Receiver, feed-horn geometry, beam response, channelization, and observing cadence | Required to constrain the dual-horn model; source inventory incomplete |
-| SRC-LIT-001 | Kipping & Gray (2022), work discussing stochastic/intermittent technosignature scenarios | Context for evaluating intermittent signals | Bibliographic metadata, exact claims, and relevance must be verified before use |
-| SRC-OAI-001 | [OpenAI math repository](https://github.com/openai/math), including result 362 and its Lean formalization | Candidate mathematical reference for kinetic plasma PDEs; formal-methods precedent | Not evidence about the Wow! event. Result assumptions and formalization must be independently reviewed. See `docs/research/openai-open-source-assessment.md` |
+| SRC-BE-001 | [Jerry R. Ehman, Big Ear Wow! 30th Anniversary Report](https://www.bigear.org/Wow30th/wow30th.htm) | First-person technical account of the Big Ear, N50CH processing, printout semantics, dual-horn geometry, and signal limitations | Inspected. Retrospective technical testimony; corroborate with surviving code and records. |
+| SRC-BE-002 | Original Big Ear printout / archival scan associated with Jerry R. Ehman; held by Ohio History Connection | Primary historical artifact for the `6EQUJ5` record and handwritten annotation | Physical artifact custody is reported by Ehman. Online BigEar image is described as a scan of a later color copy. Exact archival accession and WOW-001's chosen scan/hash remain pending. |
+| SRC-BE-003 | Big Ear instrument and observing documentation | Receiver, feed-horn geometry, beam response, channelization, and observing cadence | Ehman's report inspected; additional engineering documentation and primary drawings still required. |
+| SRC-BE-004 | [NAAPO N50CH archive](https://argus.naapo.org/~rchilders/) | Scans of historical 50-channel Big Ear printouts, including the `wow` folder | Archive identified. Arecibo Wow! II reports 74 files named `wow-001` to `wow-074`; no files ingested or hashed by WOW-001 yet. |
+| SRC-BE-005 | NAAPO N50CH ancillary assembler/FORTRAN material | Historical N50CH processing implementation and software-change investigation | Existence of extensive IBM 1030 assembler/FORTRAN IV printouts (circa 1984) reported in 2025 paper; exact files and hashes pending. |
+| SRC-BE-006 | [NAAPO continuum strip-chart archive](http://naapo.org/~rchilders/lobes_data/misc/continuum_scans/Photos-1-001.zip) | Continuum receiver scans from approximately 1977-08-16 to 1977-08-17 | Contextual instrument record, not the narrowband Wow! data. Files not ingested; separate from N50CH. |
+| SRC-BE-007 | NAAPO / Ohio SETI LOBES digital survey, 1993-1997 | Later 3,000-channel SETI and concurrent continuum survey data | Separate receiver/data regime; useful for later survey context and repeat searches, not a substitute for 1977 samples. Not ingested. |
+| SRC-BE-008 | [Ohio Sky Survey source catalogue](https://argus.naapo.org/~rchilders/OSS.txt) | Contextual radio-source catalogue at 1415 MHz | Public text file located. Catalogue coordinates are J1950; not an event record. |
+| SRC-BE-009 | [Ohio History Connection catalog representation](https://artsandculture.google.com/asset/wow-signal-printout/lAG6YQq2sCkAwQ) | Institutional catalog record for the printout | Catalog metadata located. Online access is stated for research purposes; reproduction rights require review. |
+| SRC-BE-010 | [Méndez et al. (2025), Arecibo Wow! II](https://arxiv.org/abs/2508.10657) | Modern reanalysis and description of surviving Ohio SETI archives | arXiv:2508.10657v1 inspected. Revised values are derived results, not primary observations. OCR needs human validation; N50CH changes are incompletely documented. |
+| SRC-BE-011 | [Ohio Historical Center display and archive history](https://bigear.org/odisplays/ohscol/ohscol.htm) | Ehman's first-person account of donation/storage and photographs of the 2002 display | Inspected. Photos are display-case images, not calibrated archival scans. |
+| SRC-BE-012 | [NAAPO Argus Data Page](https://argus.naapo.org/~rchilders/) | Archive landing page and custodian notes for N50CH, continuum, LOBES, OSS, and checksums | Inspected. Index/landing page only; individual data files still require capture and verification. |
+| SRC-LIT-001 | Kipping & Gray (2022), stochastic/intermittent technosignature scenarios | Context for evaluating intermittency and the dual-horn non-detection | Bibliographic metadata identified in Arecibo Wow! II references; exact paper text and claims still require separate review. |
+| SRC-OAI-001 | [OpenAI math repository](https://github.com/openai/math), including result 362 and its Lean formalization | Candidate mathematical reference for kinetic plasma PDEs; formal-methods precedent | Not evidence about the Wow! event. Result assumptions and formalization require independent review. See `docs/research/openai-open-source-assessment.md`. |
 
 ## Source intake checklist
 
@@ -23,4 +32,8 @@ This is a starter register, not a completed literature review. Each source must 
 
 ## Known evidence gap
 
-The currently identified public record does not establish that raw receiver voltage samples, RF/IQ samples, phase history, or a complete original high-resolution spectrogram survive in the accessible archive. Treat these as `UNKNOWN` until a traceable source demonstrates otherwise.
+No raw receiver voltage samples, RF/IQ samples, phase history, or complete original high-resolution spectrogram for the Wow! event have been established as available to WOW-001. Treat these as `UNKNOWN` until a traceable source demonstrates otherwise.
+
+## Current F0 state
+
+Source discovery and first-pass inventory are recorded in `docs/science/f0-source-inventory.md`. The archive files have not yet been downloaded, hashed, or independently transcribed. F0 remains in progress.
