@@ -1,5 +1,5 @@
-import pytest
 
+import pytest
 from wowcore_science.velocity import (
     lsr_velocity_from_heliocentric,
     radio_velocity_from_frequency,
