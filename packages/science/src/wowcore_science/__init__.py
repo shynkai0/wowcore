@@ -7,11 +7,21 @@ from .reconstruction import (
     quantization_intervals,
     sample_center_times,
 )
+from .velocity import (
+    lsr_velocity_from_heliocentric,
+    radio_velocity_from_frequency,
+    relativistic_velocity_from_frequency,
+    solar_peculiar_projection_km_s,
+)
 
 __all__ = [
     "DEFAULT_SEQUENCE",
     "decode_sequence",
+    "lsr_velocity_from_heliocentric",
     "quantization_intervals",
+    "radio_velocity_from_frequency",
     "reconstruct_channel_frequencies",
+    "relativistic_velocity_from_frequency",
     "sample_center_times",
+    "solar_peculiar_projection_km_s",
 ]
