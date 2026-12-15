@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-14  
 **Branch:** `research/bootstrap-foundation`  
-**Status:** CSV structural audit complete; SAV semantic decoding pending.
+**Status:** CSV structural audit complete; SAV decoded with SciPy; cell-by-cell cross-check complete.
 
 ## 1. Scope and source
 
@@ -62,16 +62,24 @@ The SAV artifact is 189,372 bytes (SHA-256 in the raw manifest: `122cca196f7bf89
 - Host: `abels-imac.lan`
 - Platform metadata: `x86_64`, `darwin`, IDL version string `9.0.0`
 
-The visible variable-name strings include `SNR_PRINT`, `CFREQ`, `CFREQ_VEL`, `TIME`, `CHAN`, `FLUX`, `FREQ_CHAN`, `FREQ_CHAN_VEL`, and the B1950/J2000 coordinate fields. The README's variable table additionally documents `SNR`, `MJD`, and `LST`, but those three names were not found in the preliminary printable-string scan of the actual SAV binary.
+The preliminary printable-string scan was incomplete: it did not reveal every nested field in the structured IDL record. A cloud execution using SciPy `scipy.io.readsav` resolved the discrepancy. The SAV contains one top-level `OSETI` record with **37 fields**, including `SNR`, `MJD`, and `LST`. The parser now unwraps the record and inventories each field independently. See [sav-decoding-results.md](sav-decoding-results.md) for the complete inventory and run details.
 
-**This is a discrepancy to resolve, not proof that the arrays are absent.** A full parse with SciPy `scipy.io.readsav` is required to enumerate the actual saved variables, dimensions, data types, and values. The README may describe an intended or later schema rather than the exact contents of this saved artifact.
+The README explicitly describes `FLUX` as estimated flux density in Jy **assuming the maximum signal was 54 Jy**. The decoded arrays confirm that the stored field follows `FLUX = SNR × (54 / 30.5)` across all 4,100 cells, with only floating-point residual. This verifies the archive's internal 54 Jy scaling convention; it does not validate that calibration as the current physical flux estimate. The 2025 paper reported a revised lower-bound estimate of 256 ± 63 Jy; the Arecibo Wow! project's data page, updated September 2026, summarizes the peak flux density as exceeding 300 Jy. Those later estimates are derived project results, not direct readings of the character sequence.
 
-The README explicitly describes `FLUX` as estimated flux density in Jy **assuming the maximum signal was 54 Jy**. That legacy scaling assumption must not be treated as the latest flux calibration. The 2025 paper reported a revised lower-bound estimate of 256 ± 63 Jy; the Arecibo Wow! project's data page, updated September 2026, now summarizes the peak flux density as exceeding 300 Jy. These are derived project estimates, not direct readings of the character sequence.
+### 4.1 SciPy decode and cell-by-cell validation
+
+The SAV hash was verified before parsing. SciPy decoded one `OSETI` structured record with 37 fields. The `SNR_PRINT` matrix has shape 82 × 50 and exactly reproduces the CSV's 1,112 nonblank tokens: 1,112 matches, zero mismatches, and no printout-only or CSV-only cells.
+
+The separate numeric `SNR` matrix also has shape 82 × 50 and 4,100 finite values. For every nonblank CSV cell, `SNR = decoded_N50CH_value + 0.5` exactly (1,112/1,112). The blank CSV cells are blank printout tokens; they are not missing cells in the numeric `SNR` matrix. The maximum numeric SNR is 30.5 at row 61, channel 2, with stored `FLUX` 54.0.
+
+For the six channel-02 event samples, the numeric SNR sequence is 6.5, 14.5, 26.5, 30.5, 19.5, 5.5. The corresponding stored FLUX values are 11.5082, 25.6721, 46.9180, 54.0000, 34.5246, and 9.7377. Preserve the archive's original EST printout labels; civil-time conversion is separately documented.
+
+Full details, exact software versions, artifact hashes, and scientific cautions: [sav-decoding-results.md](sav-decoding-results.md).
 
 ## 5. Scientific interpretation and limits
 
 1. The CSV independently confirms the six channel-02 tokens within the preserved transcription.
-2. The peak token `U` decodes to 30, but this is a quantized N50CH SNR class, not 30 Jy.
+2. The peak token `U` decodes to N50CH code 30; the SAV numeric `SNR` value is 30.5. Neither value is a flux density in Jy.
 3. The event profile's six consecutive samples do not encode a textual payload. No message-decoding claim is supported by this table.
 4. The CSV and SAV are transcription/reanalysis products. They are not raw RF/IQ, voltage, phase, or full-resolution spectral samples.
 5. Frequency, flux, velocity, and sky position must be taken from a versioned, documented calibration and coordinate solution, not inferred from the character tokens alone.
@@ -84,10 +92,11 @@ The README explicitly describes `FLUX` as estimated flux density in Jy **assumin
 - [x] Compute all row-to-row printout time intervals without regularizing them.
 - [x] Identify the maximum token in each channel.
 - [x] Inspect the SAV header and embedded variable-name strings.
-- [ ] Parse the SAV with SciPy `readsav` in a Python environment and export a machine-readable variable inventory.
-- [ ] Compare `SNR_PRINT` and any decoded `SNR` array against the CSV cell by cell.
-- [ ] Compare `FLUX`, `FREQ_CHAN`, and `FREQ_CHAN_VEL` against the 2025 paper's revised calibration and the September 2026 PHL summary.
-- [ ] Record the exact calibration equations and assumptions before using any flux value downstream.
+- [x] Parse the SAV with SciPy `readsav` in GitHub Actions and export a machine-readable variable inventory.
+- [x] Compare `SNR_PRINT` and numeric `SNR` against the CSV cell by cell.
+- [x] Recover and document the archive's internal `FLUX/SNR = 54/30.5` scaling relation.
+- [ ] Compare `FREQ_CHAN` and `FREQ_CHAN_VEL` against the 2025 paper's corrected channel ordering.
+- [ ] Reconcile the archive's legacy flux scaling with the 2025 paper's revised calibration and the September 2026 PHL summary before using flux values downstream.
 - [ ] Re-transcribe the high-resolution printout image independently when the binary image is acquired.
 
 ## 7. References
