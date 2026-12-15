@@ -32,3 +32,10 @@ def test_lsr_conversion_adds_solar_projection():
 def test_invalid_frequency_is_rejected(frequency):
     with pytest.raises(ValueError):
         radio_velocity_from_frequency(frequency)
+
+
+def test_lsr_is_less_blueshifted_than_heliocentric_for_wow_direction():
+    heliocentric = -84.0
+    lsr = lsr_velocity_from_heliocentric(heliocentric, 11.62, -17.85)
+    assert lsr > heliocentric
+    assert lsr == pytest.approx(-73.503923257)
