@@ -1,6 +1,6 @@
-import pytest
-
 from wowcore_science import reconstruct_channel_frequencies
+
+import pytest
 
 
 def test_published_wow_peak_frequency_reconstruction():
