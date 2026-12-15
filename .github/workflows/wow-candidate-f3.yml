@@ -37,7 +37,8 @@ jobs:
 
       - name: Install science and test dependencies
         run: |
-          python -m pip install --disable-pip-version-check -e "packages/science[dev]"
+          python -m pip install --disable-pip-version-check numpy scipy
+          python -m pip install -e "packages/science[dev]"
 
       - name: Run unit tests
         run: python -m pytest -q
