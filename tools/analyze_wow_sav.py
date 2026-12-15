@@ -2,11 +2,6 @@
 """Reproducible inspection of the Ohio SETI Wow! IDL SAVE artifact.
 
 Requires: Python 3.10+, numpy, scipy
-Example:
-  python tools/analyze_wow_sav.py \
-    --sav data/raw/ohio-seti-1977-08-15/oseti_19770815_220410.sav \
-    --csv data/raw/ohio-seti-1977-08-15/oseti_19770815_220410.csv \
-    --out reports/sav-audit
 """
 from __future__ import annotations
 
@@ -57,6 +52,41 @@ def load_csv_matrix(path: Path) -> np.ndarray:
     return matrix
 
 
+def unwrap_object_scalar(value: Any) -> Any:
+    """Unbox IDL record object wrappers without flattening real data arrays."""
+    while isinstance(value, np.ndarray) and value.dtype == object and value.size == 1:
+        inner = value.reshape(-1)[0]
+        if inner is value:
+            break
+        value = inner
+    return value
+
+
+def extract_idl_fields(saved: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Return normalized fields and metadata about top-level IDL structures."""
+    fields: dict[str, Any] = {}
+    structures: dict[str, Any] = {}
+    for key, value in saved.items():
+        arr = np.asanyarray(value)
+        if arr.dtype.names:
+            structures[str(key).lower()] = {
+                "shape": list(arr.shape),
+                "dtype": str(arr.dtype),
+                "record_fields": list(arr.dtype.names),
+            }
+            for record_index, record in enumerate(arr.reshape(-1)):
+                for field_name in arr.dtype.names:
+                    normalized_name = str(field_name).lower()
+                    field_value = unwrap_object_scalar(record[field_name])
+                    if record_index == 0:
+                        fields[normalized_name] = field_value
+                    else:
+                        fields[f"{normalized_name}__record_{record_index}"] = field_value
+        else:
+            fields[str(key).lower()] = unwrap_object_scalar(value)
+    return fields, structures
+
+
 def json_scalar(value: Any) -> Any:
     if isinstance(value, np.generic):
         value = value.item()
@@ -70,6 +100,7 @@ def json_scalar(value: Any) -> Any:
 
 
 def summarize_array(value: Any) -> dict[str, Any]:
+    value = unwrap_object_scalar(value)
     arr = np.asanyarray(value)
     result: dict[str, Any] = {
         "shape": list(arr.shape),
@@ -81,9 +112,6 @@ def summarize_array(value: Any) -> dict[str, Any]:
         return result
     if arr.dtype.names:
         result["fields"] = list(arr.dtype.names)
-        result["field_summaries"] = {
-            name: summarize_array(arr[name]) for name in arr.dtype.names
-        }
         return result
     if np.issubdtype(arr.dtype, np.number):
         finite = np.asarray(arr)[np.isfinite(arr)] if np.issubdtype(arr.dtype, np.inexact) else np.asarray(arr).ravel()
@@ -94,25 +122,28 @@ def summarize_array(value: Any) -> dict[str, Any]:
             result["mean"] = json_scalar(np.mean(finite, dtype=np.float64))
             result["nan_count"] = int(np.isnan(arr).sum()) if np.issubdtype(arr.dtype, np.inexact) else 0
     flat = arr.ravel()
-    result["sample_first_20"] = [json_scalar(x) for x in flat[:20]]
+    samples = []
+    for item in flat[:20]:
+        item = unwrap_object_scalar(item)
+        if isinstance(item, np.ndarray):
+            samples.append({
+                "nested_shape": list(item.shape),
+                "nested_dtype": str(item.dtype),
+                "nested_sample": [json_scalar(x) for x in item.ravel()[:5]],
+            })
+        else:
+            samples.append(json_scalar(item))
+    result["sample_first_20"] = samples
     return result
 
 
-def find_key(data: dict[str, Any], wanted: str) -> str | None:
-    wanted = wanted.lower()
-    for key in data:
-        if str(key).lower() == wanted:
-            return key
-    return None
-
-
-def compare_snr(data: dict[str, Any], csv_matrix: np.ndarray) -> dict[str, Any]:
-    key = find_key(data, "SNR_PRINT")
-    if key is None:
-        return {"status": "missing_variable", "variable": "SNR_PRINT"}
-    arr = np.asarray(data[key])
+def compare_numeric_field(fields: dict[str, Any], field_name: str, csv_matrix: np.ndarray) -> dict[str, Any]:
+    if field_name not in fields:
+        return {"status": "missing_field", "field": field_name}
+    value = unwrap_object_scalar(fields[field_name])
+    arr = np.asarray(value)
     if arr.dtype.names:
-        return {"status": "structured_array_requires_field_selection", "shape": list(arr.shape)}
+        return {"status": "structured_array", "shape": list(arr.shape), "dtype": str(arr.dtype)}
     candidates = []
     if arr.shape == csv_matrix.shape:
         candidates.append(("same_orientation", arr))
@@ -120,8 +151,9 @@ def compare_snr(data: dict[str, Any], csv_matrix: np.ndarray) -> dict[str, Any]:
         candidates.append(("transposed", arr.T))
     if not candidates:
         return {
-            "status": "shape_mismatch",
+            "status": "shape_mismatch_or_non_matrix",
             "sav_shape": list(arr.shape),
+            "sav_dtype": str(arr.dtype),
             "csv_shape": list(csv_matrix.shape),
         }
     orientation, aligned = candidates[0]
@@ -129,25 +161,32 @@ def compare_snr(data: dict[str, Any], csv_matrix: np.ndarray) -> dict[str, Any]:
         aligned = aligned.astype(np.float64)
     except (TypeError, ValueError):
         return {"status": "non_numeric", "shape": list(arr.shape), "dtype": str(arr.dtype)}
-    valid = np.isfinite(csv_matrix)
+    csv_valid = np.isfinite(csv_matrix)
     sav_valid = np.isfinite(aligned)
-    same_mask = valid == sav_valid
-    overlap = valid & sav_valid
-    exact = overlap & np.isclose(csv_matrix, aligned, rtol=0, atol=0)
+    overlap = csv_valid & sav_valid
+    if not overlap.any():
+        return {"status": "no_finite_overlap", "orientation": orientation}
+    delta = aligned[overlap] - csv_matrix[overlap]
+    exact = np.isclose(delta, 0.0, rtol=0, atol=0)
     return {
         "status": "compared",
         "orientation": orientation,
         "sav_shape": list(arr.shape),
         "csv_shape": list(csv_matrix.shape),
-        "csv_nonblank_cells": int(valid.sum()),
+        "csv_nonblank_cells": int(csv_valid.sum()),
         "sav_finite_cells": int(sav_valid.sum()),
-        "same_missingness_mask": bool(same_mask.all()),
+        "same_missingness_mask": bool(np.array_equal(csv_valid, sav_valid)),
         "overlap_cells": int(overlap.sum()),
         "exact_equal_cells": int(exact.sum()),
-        "mismatched_overlap_cells": int((overlap & ~exact).sum()),
-        "csv_only_cells": int((valid & ~sav_valid).sum()),
-        "sav_only_cells": int((sav_valid & ~valid).sum()),
-        "first_mismatch_indices_row_col": np.argwhere(overlap & ~exact)[:20].tolist(),
+        "mismatched_overlap_cells": int((~exact).sum()),
+        "csv_only_cells": int((csv_valid & ~sav_valid).sum()),
+        "sav_only_cells": int((sav_valid & ~csv_valid).sum()),
+        "mean_signed_difference_sav_minus_csv": float(np.mean(delta)),
+        "median_absolute_difference": float(np.median(np.abs(delta))),
+        "rmse": float(np.sqrt(np.mean(delta ** 2))),
+        "csv_plus_0_5_exact_matches": int(np.isclose(aligned[overlap], csv_matrix[overlap] + 0.5, rtol=0, atol=0).sum()),
+        "csv_minus_0_5_exact_matches": int(np.isclose(aligned[overlap], csv_matrix[overlap] - 0.5, rtol=0, atol=0).sum()),
+        "first_mismatch_indices_row_col": np.argwhere(overlap & ~np.isclose(aligned, csv_matrix, rtol=0, atol=0))[:20].tolist(),
     }
 
 
@@ -166,9 +205,8 @@ def main() -> None:
             "Use --allow-hash-mismatch only after checking provenance."
         )
 
-    # python_dict=True gives a plain mapping suitable for deterministic inventory.
     saved = readsav(str(args.sav), python_dict=True, verbose=True)
-    data = {str(k).lower(): v for k, v in saved.items()}
+    fields, structures = extract_idl_fields(saved)
     csv_matrix = load_csv_matrix(args.csv)
 
     inventory = {
@@ -180,19 +218,25 @@ def main() -> None:
         "reader": "scipy.io.readsav",
         "scipy_version": __import__("scipy").__version__,
         "numpy_version": np.__version__,
-        "variable_count": len(data),
-        "variables": {k: summarize_array(v) for k, v in sorted(data.items())},
+        "top_level_variable_count": len(saved),
+        "top_level_structures": structures,
+        "field_count": len(fields),
+        "fields": {k: summarize_array(v) for k, v in sorted(fields.items())},
         "csv": {
             "path": str(args.csv),
             "shape": list(csv_matrix.shape),
             "nonblank_cells": int(np.isfinite(csv_matrix).sum()),
         },
-        "snr_print_vs_csv": compare_snr(data, csv_matrix),
+        "comparisons": {
+            "SNR_vs_decoded_CSV": compare_numeric_field(fields, "snr", csv_matrix),
+            "SNR_PRINT_vs_decoded_CSV": compare_numeric_field(fields, "snr_print", csv_matrix),
+        },
         "notes": [
-            "IDL SAVE arrays are reported exactly as loaded; no axis meaning is assumed.",
-            "SNR_PRINT is compared only if it has a compatible 82x50 or 50x82 numeric shape.",
-            "Blank CSV cells are represented as NaN, not zero.",
-            "FLUX units and calibration are not inferred from the variable name; inspect source metadata and paper before interpretation.",
+            "IDL SAVE top-level structures are unwrapped field by field; nested arrays retain their original shapes.",
+            "No axis meaning is inferred beyond the observed array dimensions.",
+            "CSV channel tokens are decoded as N50CH numeric codes; blank cells remain NaN.",
+            "SNR and SNR_PRINT are compared independently; equality or offset matches are descriptive, not calibration claims.",
+            "FLUX units and calibration are not inferred from the variable name; inspect source metadata and the paper before interpretation.",
         ],
     }
 
@@ -200,19 +244,21 @@ def main() -> None:
     report_path = args.out / "sav-variable-inventory.json"
     report_path.write_text(json.dumps(inventory, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    # Export numeric arrays individually for downstream scientific analysis.
-    numeric = {}
-    for key, value in data.items():
-        arr = np.asarray(value)
+    numeric: dict[str, np.ndarray] = {}
+    for key, value in fields.items():
+        arr = np.asarray(unwrap_object_scalar(value))
         if not arr.dtype.names and np.issubdtype(arr.dtype, np.number):
             numeric[key] = arr
     np.savez_compressed(args.out / "sav-numeric-arrays.npz", **numeric)
 
     print(json.dumps({
         "status": "success",
-        "variable_count": len(data),
-        "variables": {k: {"shape": v["shape"], "dtype": v["dtype"]} for k, v in inventory["variables"].items()},
-        "snr_print_vs_csv": inventory["snr_print_vs_csv"],
+        "top_level_variable_count": len(saved),
+        "top_level_structures": structures,
+        "field_count": len(fields),
+        "fields": {k: {"shape": v["shape"], "dtype": v["dtype"]} for k, v in inventory["fields"].items()},
+        "comparisons": inventory["comparisons"],
+        "numeric_arrays_exported": sorted(numeric),
         "report": str(report_path),
         "numeric_archive": str(args.out / "sav-numeric-arrays.npz"),
         "sav_sha256": actual_hash,
