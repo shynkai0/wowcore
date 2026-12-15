@@ -1,5 +1,4 @@
 import pytest
-
 from wowcore_science.candidates import (
     angular_separation_arcmin,
     approximate_beam_response,
