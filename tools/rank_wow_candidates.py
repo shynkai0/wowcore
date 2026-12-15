@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Rank published Wow! candidate objects against both Big Ear fields."""
 from __future__ import annotations
 
