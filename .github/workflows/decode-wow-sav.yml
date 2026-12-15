@@ -1,0 +1,68 @@
+name: Decode Wow! IDL SAVE artifact
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "research/**"
+    paths:
+      - ".github/workflows/decode-wow-sav.yml"
+      - "tools/analyze_wow_sav.py"
+      - "data/raw/ohio-seti-1977-08-15/oseti_19770815_220410.sav"
+      - "data/raw/ohio-seti-1977-08-15/oseti_19770815_220410.csv"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wow-sav-decode-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  decode:
+    name: Verify and decode SAV
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install scientific dependencies
+        run: python -m pip install --disable-pip-version-check numpy scipy
+
+      - name: Verify source artifact and run parser
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          import json
+
+          path = Path("data/raw/ohio-seti-1977-08-15/oseti_19770815_220410.sav")
+          expected = "122cca196f7bf89a056fe7f9ed0bf7292ee89edb4c8e0c551d0cc4295bcd4bed"
+          actual = hashlib.sha256(path.read_bytes()).hexdigest()
+          result = {"path": str(path), "bytes": path.stat().st_size,
+                    "expected_sha256": expected, "actual_sha256": actual,
+                    "verified": actual == expected}
+          print(json.dumps(result, indent=2))
+          if actual != expected:
+              raise SystemExit("SAV source hash verification failed")
+          PY
+          python tools/analyze_wow_sav.py             --sav data/raw/ohio-seti-1977-08-15/oseti_19770815_220410.sav             --csv data/raw/ohio-seti-1977-08-15/oseti_19770815_220410.csv             --out reports/sav-audit
+
+      - name: Upload decoded inventory and numeric arrays
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-sav-decode-${{ github.run_id }}
+          path: |
+            reports/sav-audit/sav-variable-inventory.json
+            reports/sav-audit/sav-numeric-arrays.npz
+          if-no-files-found: error
+          retention-days: 14
