@@ -22,7 +22,7 @@ jobs:
   decode:
     name: Verify and decode SAV
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 13
     steps:
       - name: Check out research branch
         uses: actions/checkout@v4
