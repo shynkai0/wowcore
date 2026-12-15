@@ -116,4 +116,8 @@ The corrected channel-2 peak is 1420.7256 MHz, only 0.4 kHz below the paper's 14
 
 ### 6.2 F2 Doppler and radial-velocity reconstruction
 
-F2 is implemented in [velocity-reconstruction-f2.md](velocity-reconstruction-f2.md). The calculation preserves the reference-frame chain: frequency-to-radio velocity, geocentric-to-heliocentric correction at the published event epoch, then heliocentric-to-LSR correction using the published solar peculiar-motion vector. Both candidate horn coordinates are evaluated independently. The workflow also tests the calculation against the earlier 1420.356 MHz heliocentric value published in the 2026 Arecibo paper. Final numerical values and CI run details are added after the reproducible Actions run.
+F2 is complete and documented in [velocity-reconstruction-f2.md](velocity-reconstruction-f2.md). GitHub Actions run [49467355178](https://github.com/shynkai0/wowcore/actions/runs/49467355178) passed the tests, Ruff, original SAV hash verification, SAV decode, F1 frequency reconstruction, F2 velocity calculation, and artifact upload.
+
+At 1420.7256 MHz, the positive/east horn solution gives VHEL = −84.3972 km/s and VLSR = −74.0962 km/s. The negative/west horn gives VHEL = −84.1269 km/s and VLSR = −73.9165 km/s. Both agree with the 2025 published values (−84 ± 1 and −74 ± 2 km/s). The earlier-frequency control at 1420.356 MHz reproduces the published −6.39 km/s heliocentric value to approximately 0.001 km/s for the east-horn direction.
+
+A coordinate discrepancy is preserved: the revised 2025 table's positive-horn Galactic latitude (−17.85°) does not match the transformation of its equatorial coordinate (−18.8181°). This affects the east-horn LSR result by only about 0.20 km/s and does not change the comparison with the published uncertainty interval. Full details are in the F2 report. Artifact wow-velocity-reconstruction-49467355178 (ID 16845527045) contains the reproducible JSON result.
