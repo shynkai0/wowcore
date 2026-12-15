@@ -1,8 +1,8 @@
 import pytest
 
 from wowcore_science.candidates import (
-    approximate_beam_response,
     angular_separation_arcmin,
+    approximate_beam_response,
     rank_candidates,
 )
 
