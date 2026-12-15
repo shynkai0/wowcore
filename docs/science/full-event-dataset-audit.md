@@ -121,3 +121,10 @@ F2 is complete and documented in [velocity-reconstruction-f2.md](velocity-recons
 At 1420.7256 MHz, the positive/east horn solution gives VHEL = −84.3972 km/s and VLSR = −74.0962 km/s. The negative/west horn gives VHEL = −84.1269 km/s and VLSR = −73.9165 km/s. Both agree with the 2025 published values (−84 ± 1 and −74 ± 2 km/s). The earlier-frequency control at 1420.356 MHz reproduces the published −6.39 km/s heliocentric value to approximately 0.001 km/s for the east-horn direction.
 
 A coordinate discrepancy is preserved: the revised 2025 table's positive-horn Galactic latitude (−17.85°) does not match the transformation of its equatorial coordinate (−18.8181°). This affects the east-horn LSR result by only about 0.20 km/s and does not change the comparison with the published uncertainty interval. Full details are in the F2 report. Artifact wow-velocity-reconstruction-49467355178 (ID 16845527045) contains the reproducible JSON result.
+
+
+### 6.3 F3 candidate positional screening
+
+F3 is implemented in [candidate-screening-f3.md](candidate-screening-f3.md). It screens the six historical candidates in Gontcharov (2011), plus the separate 2MASS solar-analogue SETI target, against both updated September 2026 Arecibo Wow! field centers. The first-pass geometric screen finds IRAS 19224-2707 closest to the positive/east field (5.36 arcmin); NVSS B192505-265140 (11.62 arcmin), V905 Sgr (12.25 arcmin), TYC 6884-2359 (15.19 arcmin), and 2MASS 19281982-2640123 (16.80 arcmin) are nearest the negative/west field. HD 182460 is 15.71 arcmin from the east field; HIP 95865 is 21.05 arcmin from the west field.
+
+The beam score is explicitly a Gaussian screening proxy, not a probability or reconstructed Big Ear beam efficiency. The six Gontcharov candidates originate in a 2011 conference proceedings volume that its editors identify as not peer-reviewed. None has been confirmed as the Wow! emitter. The next research step is modern catalog cross-identification, proper-motion propagation to 1977, and checks for actual H I/maser/radio transient evidence. See the F3 report for candidate-by-candidate caveats and source links.
