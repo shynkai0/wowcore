@@ -1,5 +1,6 @@
 """Scientific core for the WOW-001 investigation."""
 
+from .candidates import rank_candidates
 from .frequency import reconstruct_channel_frequencies
 from .reconstruction import (
     DEFAULT_SEQUENCE,
@@ -19,6 +20,7 @@ __all__ = [
     "decode_sequence",
     "lsr_velocity_from_heliocentric",
     "quantization_intervals",
+    "rank_candidates",
     "radio_velocity_from_frequency",
     "reconstruct_channel_frequencies",
     "relativistic_velocity_from_frequency",
