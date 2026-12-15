@@ -1,6 +1,8 @@
 # WOW-001 — F3 candidate screening
 
-**Status:** positional screening implemented; candidate identity unresolved  
+**Status:** positional screening complete; candidate identity unresolved
+**Workflow run:** [49469288818](https://github.com/shynkai0/wowcore/actions/runs/49469288818) — success
+**Artifact:** `wow-candidate-screening-49469288818` (ID `16846745611`, expires 2027-01-14)  
 **Branch:** research/bootstrap-foundation  
 **Workflow:** WOW candidate screening F3  
 **Field-center source:** Arecibo Wow! Project data page, September 2026  
@@ -41,7 +43,7 @@ Approximate angular separations from the updated 2026 field centers:
 | 2MASS 19281982-2640123 | 42.26′ | 16.80′ | West |
 | HIP 95865 | 59.31′ | 21.05′ | West |
 
-The nearest historical positional match is IRAS 19224-2707 to the positive/east field center. Its candidate status remains weak: Gontcharov's estimate of approximately 100 Jy at 1.42 GHz was extrapolated from infrared measurements, and the paper itself noted that no radio observations of the source were available. This is not a measured 1.4-GHz transient.
+The nearest historical positional match is IRAS 19224-2707 to the positive/east field center (5.36 arcmin; approximate Gaussian screen score 0.805). The next strongest west-field geometric matches are V905 Sgr (12.25 arcmin; score 0.7459), NVSS B192505-265140 (11.61 arcmin; score 0.7026), and TYC 6884-2359 (15.19 arcmin; score 0.6649). Scores are model-specific screening values, not probabilities. Its candidate status remains weak: Gontcharov's estimate of approximately 100 Jy at 1.42 GHz was extrapolated from infrared measurements, and the paper itself noted that no radio observations of the source were available. This is not a measured 1.4-GHz transient.
 
 NVSS B192505-265140 is a real catalogued radio source; SIMBAD lists ICRS J2000 19:28:10.4, −26:45:31. The 2011 paper quoted about 20 mJy near 1.4 GHz, far below the Wow! peak, and proposed an unverified amplification mechanism.
 
@@ -88,6 +90,8 @@ Next phase F3.2 should query modern catalogs and archival surveys for every posi
 - `tests/test_candidates.py`: positional math and candidate-ranking tests.
 - `tools/rank_wow_candidates.py`: writes JSON and CSV.
 - `.github/workflows/wow-candidate-f3.yml`: tests, Ruff, screening, and artifact upload.
+- GitHub Actions run [49469288818](https://github.com/shynkai0/wowcore/actions/runs/49469288818) passed all steps: dependency installation, 24 tests, Ruff, positional screening, and artifact upload.
+- Artifact ID `16846745611`, name `wow-candidate-screening-49469288818`, 30-day retention.
 - Output files: `wow-candidate-screening-f3.json` and `wow-candidate-screening-f3.csv`.
 
 ## 8. References
