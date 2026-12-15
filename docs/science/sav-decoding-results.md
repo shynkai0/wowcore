@@ -99,7 +99,7 @@ The workflow is reproducible from `.github/workflows/decode-wow-sav.yml`. It che
 
 ## 7. Next research steps
 
-1. Audit the `FREQ_CHAN`, `FREQ_CHAN_VEL`, `CFREQ`, and `CFREQ_VEL` arrays against the corrected channel ordering in the archival reanalysis.
-2. Reconstruct the exact frequency/time track at the signal's peak without treating the CSV tokens as a waveform.
+1. [x] Audit `FREQ_CHAN`/`CFREQ` against the corrected channel ordering and date-specific second-LO reference in the archival reanalysis.
+2. [x] Reconstruct the 82 × 50 frequency axis and the six-sample event track. See [frequency-reconstruction-f1.md](frequency-reconstruction-f1.md).
 3. Trace the `FLUX` scaling convention to the dataset's source code/documentation and compare it explicitly with the revised flux estimate.
 4. Investigate the `OBJECT` field and coordinate/time arrays for catalog and pointing context, retaining the two-horn positional ambiguity.
