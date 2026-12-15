@@ -1,0 +1,59 @@
+name: WOW candidate screening F3
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "research/**"
+    paths:
+      - ".github/workflows/wow-candidate-f3.yml"
+      - "packages/science/src/wowcore_science/candidates.py"
+      - "tests/test_candidates.py"
+      - "tools/rank_wow_candidates.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wow-candidate-f3-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  screen:
+    name: Screen candidate positions against both Big Ear fields
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install science and test dependencies
+        run: |
+          python -m pip install --disable-pip-version-check -e "packages/science[dev]"
+
+      - name: Run unit tests
+        run: python -m pytest -q
+
+      - name: Run Ruff lint
+        run: ruff check packages/science tests/test_candidates.py tools/rank_wow_candidates.py
+
+      - name: Reproducible candidate positional screening
+        run: python tools/rank_wow_candidates.py --out reports/candidate-screening
+
+      - name: Upload F3 results
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-candidate-screening-${{ github.run_id }}
+          path: |
+            reports/candidate-screening/wow-candidate-screening-f3.json
+            reports/candidate-screening/wow-candidate-screening-f3.csv
+          if-no-files-found: error
+          retention-days: 30
