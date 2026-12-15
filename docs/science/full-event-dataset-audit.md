@@ -105,3 +105,10 @@ Full details, exact software versions, artifact hashes, and scientific cautions:
 - Méndez et al., *Arecibo Wow! II* (2025): https://arxiv.org/abs/2508.10657
 - Arecibo Wow! Project, *Properties of the Wow Signal* (last update September 2026): https://phl.upr.edu/wow/data
 - SciPy IDL SAVE reader: https://docs.scipy.org/doc/scipy/reference/generated/scipy.io.readsav.html
+
+
+### 6.1 F1 frequency reconstruction
+
+The corrected frequency-axis reconstruction is complete and automated in [frequency-reconstruction-f1.md](frequency-reconstruction-f1.md). GitHub Actions run [49460365148](https://github.com/shynkai0/wowcore/actions/runs/49460365148) passed the unit tests, Ruff lint, SAV hash verification, parser, frequency reconstruction, and artifact upload. The companion Science core checks run [49460365077](https://github.com/shynkai0/wowcore/actions/runs/49460365077) also passed.
+
+The corrected channel-2 peak is 1420.7256 MHz, only 0.4 kHz below the paper's 1420.726 MHz estimate. The full 82 × 50 frequency table and JSON summary are retained in artifact `wow-frequency-reconstruction-49460365148` (30-day retention from 2026-12-15).
