@@ -2,11 +2,14 @@
 
 ## Purpose
 
-Decode the preserved IDL SAVE artifact using SciPy, without modifying the raw source file. The script inventories saved variables and compares `SNR_PRINT` with the original 82 × 50 CSV transcription where shapes permit.
+Decode the preserved IDL SAVE artifact using SciPy, preserve the original binary, unwrap the nested `OSETI` record, inventory its fields, and cross-check `SNR_PRINT` and numeric `SNR` against the original 82 × 50 CSV transcription.
 
-## Script
+## Script and cloud workflow
 
-`tools/analyze_wow_sav.py`
+- Parser: `tools/analyze_wow_sav.py`
+- GitHub Actions workflow: `.github/workflows/decode-wow-sav.yml`
+- Workflow supports manual dispatch and push-triggered runs on `research/**` when the parser, workflow, SAV, or CSV changes.
+- The runner is ephemeral, read-only with respect to repository contents, and has no secrets or write permissions.
 
 ## Requirements
 
@@ -32,23 +35,36 @@ python tools/analyze_wow_sav.py `
   --out reports/sav-audit
 ```
 
-The script verifies the SAV SHA-256 against the raw manifest before parsing. If the hash differs, execution stops. Do not bypass that check unless the source provenance has been independently reviewed.
+The script verifies the SAV SHA-256 against the raw manifest before parsing. If the hash differs, execution stops. Do not bypass that check unless source provenance has been independently reviewed.
 
-## Expected outputs
+## Outputs
 
-- `reports/sav-audit/sav-variable-inventory.json`: variable names, shapes, dtypes, numeric ranges, initial samples, software versions, and SNR-vs-CSV comparison.
-- `reports/sav-audit/sav-numeric-arrays.npz`: numeric arrays exported for subsequent analysis.
+- `reports/sav-audit/sav-variable-inventory.json`: top-level structures, all unwrapped fields, shapes, dtypes, ranges, samples, versions, comparisons, and derived relationships.
+- `reports/sav-audit/sav-numeric-arrays.npz`: numeric fields exported individually for downstream analysis.
+
+The cloud workflow uploads both files as a GitHub Actions artifact (14-day retention at the time of the first successful decode).
 
 ## Interpretation safeguards
 
-- The script reports array shapes exactly as SciPy loads them. It does not presume that the first axis is time or that the second axis is channel.
-- It compares `SNR_PRINT` to the CSV only if the shapes are compatible with 82 × 50 or 50 × 82.
-- CSV blanks are represented as NaN, not zero.
-- Variable names such as `FLUX` do not by themselves establish units, calibration, or uncertainty. Those must be recovered from the dataset documentation and relevant paper.
+- The top-level IDL object is a structured record. Always unwrap its fields before summarizing or comparing them.
+- `SNR_PRINT` is an 82 × 50 text matrix; `SNR` is a separate 82 × 50 numeric matrix. Never treat these as interchangeable.
+- CSV channel tokens are decoded using N50CH notation. Blank CSV cells are blank printout tokens, not missing values in the numeric `SNR` matrix.
+- The parser reports array shapes exactly as loaded. It does not infer axis meaning beyond dimensions.
+- Variable names such as `FLUX` do not by themselves establish units, calibration, or uncertainty. Cite the dataset documentation and relevant paper.
+- Do not infer corrected event frequency from an uncorrected channel cell; account for the filter-bank ordering correction discussed in the archival reanalysis.
 - Do not treat the SAVE file's creator metadata as proof of scientific authorship or independent validation.
 
-## Execution status (2026-12-14)
+## Execution status — decoded
 
-The parser script has been committed, but the SAV has **not yet been decoded with SciPy** in this session. The connected Windows Desktop Commander device was offline, and the analysis runtime could not retrieve the binary directly from GitHub. The prior binary-string inspection is preliminary and is not a substitute for `scipy.io.readsav`.
+The cloud execution succeeded on 2026-12-15.
 
-Once the script is run, preserve both generated outputs and record their SHA-256 hashes in the project audit. Do not mark the SAV decoding task complete until the JSON inventory has been inspected and the SNR comparison results have been reviewed.
+- GitHub Actions run: [49451411052](https://github.com/shynkai0/wowcore/actions/runs/49451411052)
+- Source SAV: 189,372 bytes; SHA-256 verified as `122cca196f7bf89a056fe7f9ed0bf7292ee89edb4c8e0c551d0cc4295bcd4bed`.
+- SciPy decoded one top-level `OSETI` record containing 37 fields.
+- `SNR_PRINT` matched the CSV exactly in all 1,112 nonblank cells.
+- Numeric `SNR` equaled the decoded CSV token value + 0.5 in all 1,112 printed cells.
+- The `FLUX/SNR` ratio was constant at 54/30.5 across all 4,100 matrix cells.
+
+Full results and scientific caveats: [sav-decoding-results.md](sav-decoding-results.md).
+
+Do not treat the successful parser run as a complete scientific interpretation. Frequency-axis reconstruction, historical flux calibration, and sky-position analysis remain open tasks.
