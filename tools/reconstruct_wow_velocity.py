@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Reconstruct heliocentric and LSR velocities for the Wow! signal.
 
 The Earth-to-Sun correction is calculated at the geocentre (not the Big Ear
@@ -14,7 +13,6 @@ from pathlib import Path
 import astropy.units as u
 from astropy.coordinates import EarthLocation, SkyCoord
 from astropy.time import Time
-
 from wowcore_science.velocity import (
     HI_21CM_REST_FREQUENCY_MHZ,
     lsr_velocity_from_heliocentric,
