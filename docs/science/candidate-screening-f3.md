@@ -103,3 +103,14 @@ Next phase F3.2 should query modern catalogs and archival surveys for every posi
 - SIMBAD, NVSS B192505-265140, https://simbad.u-strasbg.fr/simbad/sim-id?Ident=NVSS+B192505-265140
 - Caballero (2022), *An approximation to the WOW! signal source: a Sun-like star in the 1977 signal region*, https://doi.org/10.1017/S1473550422000015
 - Breakthrough Listen, search for the WOW! signal, https://seti.berkeley.edu/wow/overview.html
+
+
+## 9. F3.3 — IRAS 19224-2707 propagation and physics follow-up
+
+The first-pass candidate geometry has now been expanded in [iras-19224-2707-physics-f3-3.md](iras-19224-2707-physics-f3-3.md), with a deterministic calculation script at `tools/analyze_iras_candidate.py`.
+
+A coordinate-center discrepancy must be preserved: IRAS 19224-2707 is 5.356 arcmin from the PHL September 2026 east-field center (19h25m26s), but 8.707 arcmin from the refined Méndez et al. 2025 center (19h25m02s). A provisional Gaussian ellipse score changes from 0.8050 to 0.09266 under the same approximate RA/Dec-axis assumption. These are screening proxies only; Big Ear's quoted beam axes are azimuth/zenith-angle and the actual historical response is not yet reconstructed. The candidate's positional rank is therefore sensitive to which published center is adopted.
+
+Gontcharov (2011) associated IRAS 19224-2707 with USNO-B1.0 0629-1065389 and NOMAD 0629-1139789, proposed an old supernova remnant / rotating radio transient, and reported a ~10 arcsec nebular feature plus an estimated proper motion of 0.2 ± 0.1 arcsec/year from catalogue comparisons. These are not validated Gaia measurements. The same chapter explicitly says the object had no radio observations; its ~100 Jy at 1.42 GHz was extrapolated from infrared data.
+
+The Wow! event's F2 velocities (east horn: VHEL −84.3972 km/s; VLSR −74.0962 km/s) must not be assigned to the IRAS candidate. No direct candidate radial velocity or distance has been established. Conditional light-travel, proper-motion, physical-size and isotropic-equivalent energy calculations are in the F3.3 report. Current status: positional candidate only, physical identity unresolved.
