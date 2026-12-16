@@ -137,3 +137,12 @@ Roman's commissioning archive became public in MAST on 2026-12-08. The Roman WFI
 The current Roman Galactic Plane Survey design also does not include the Wow! field: its main disk coverage is typically |b| <= 2° and bulge extensions reach about |b| = 6°, while the Wow! field is near b = −18.9°. The Roman screening therefore does not produce a new counterpart. The strongest positional candidate in the Wow! screen remains IRAS 19224-2707 at approximately 5.36 arcmin from the positive/east beam center; its physical evidence remains weak.
 
 **Caveat:** the public commissioning inventory/footprint screening is complete, but a direct live MAST WFI API cone-search response has not yet been captured. Do not interpret this result as proof that every Roman archive product has zero overlap until that API query is run. Full methodology and the distinction between candidate-to-Wow and candidate-to-Roman distances are in [roman-crossmatch-f3-2.md](roman-crossmatch-f3-2.md).
+
+
+### 6.5 F3.3 — IRAS 19224-2707 propagation and physical feasibility
+
+The candidate-specific calculations are documented in [iras-19224-2707-physics-f3-3.md](iras-19224-2707-physics-f3-3.md), with reproducible standard-library calculations in `tools/analyze_iras_candidate.py`. The candidate is 5.356 arcmin from the September 2026 PHL east-field center, but 8.707 arcmin from the refined 2025 paper center; this unresolved pointing-center difference materially changes the provisional Gaussian screening score. The actual Big Ear Az/ZA beam response has not yet been reconstructed.
+
+The candidate has no verified distance/parallax, radial velocity, or measured 1420-MHz flux in the evidence reviewed. Gontcharov's 2011 chapter proposes an old supernova remnant / rotating radio transient, gives a historical proper-motion estimate (~0.2 ± 0.1 arcsec/year) and ~10-arcsec nebular feature, but explicitly notes the lack of radio observations. The ~100 Jy at 1.42 GHz is an infrared-to-radio extrapolation, not a measured radio flux.
+
+For the Wow! event, F1/F2 retain the reconstructed 1420.7256 MHz peak and east-horn VHEL −84.3972 km/s / VLSR −74.0962 km/s. These event velocities are not measurements of IRAS 19224-2707. Conditional distance scenarios (300/500/1000 pc) show light-travel times of ~978.5/1630.8/3261.6 years and isotropic-equivalent radio powers of ~2.76e19/7.66e19/3.06e20 W at 256 Jy across 10 kHz. These are scenario calculations, not source measurements; see F3.3 for assumptions and limitations.
