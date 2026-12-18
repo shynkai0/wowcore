@@ -2,7 +2,7 @@
 
 **Phase:** F3.4 — Gaia DR3 cross-identification and historical-position validation  
 **Branch:** `research/bootstrap-foundation`  
-**Status:** query implementation committed; live Gaia result pending. No Gaia counterpart is accepted in this report.
+**Status:** live Gaia DR3, Pan-STARRS, IRAS PSC/FSC, 2MASS, AllWISE, NVSS, USNO-B1.0 and NOMAD catalogue queries executed; counterpart identity remains provisional. GitHub Actions workflow execution is not yet confirmed.
 
 ## 1. Objective
 
