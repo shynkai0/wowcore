@@ -1,0 +1,51 @@
+{
+  "manifest_version": "1.0",
+  "project": "WOW-001",
+  "retrieval_date_utc": "2026-12-14",
+  "upstream_repository": "https://github.com/planetaryhablab/Ohio-SETI",
+  "upstream_ref": "main",
+  "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "files": [
+    {
+      "file": "oseti_19770815_220410.csv",
+      "bytes": 12184,
+      "sha256": "5abc2e54d4346b8d44fc1c680d75b3d46231d7394e42fbf7432b52e4c2c9f8e4",
+      "upstream_git_blob_sha": "7f340d309ebb6a9b5c52eea125c13fa8160465dd",
+      "repo_blob_sha": "7f340d309ebb6a9b5c52eea125c13fa8160465dd",
+      "source_url": "https://github.com/planetaryhablab/Ohio-SETI/blob/main/oseti_19770815_220410.csv"
+    },
+    {
+      "file": "oseti_19770815_220410.txt",
+      "bytes": 8856,
+      "sha256": "ff0cf8bcd1d8d1bfe389bb1b39685351060dade7f5705a0c1abc427dab44c6a2",
+      "upstream_git_blob_sha": "093658ac810e4165200ca41e93e2a2710fb76375",
+      "repo_blob_sha": "093658ac810e4165200ca41e93e2a2710fb76375",
+      "source_url": "https://github.com/planetaryhablab/Ohio-SETI/blob/main/oseti_19770815_220410.txt"
+    },
+    {
+      "file": "oseti_19770815_220410.jpg",
+      "bytes": 1287497,
+      "sha256": "3ca862b4cca91ce7f86ff86e0db624deea198bdcc3ff4f348de3372e929c906a",
+      "upstream_git_blob_sha": "150e373976d09d33194e1bcb1e342af790b4f24a",
+      "repo_blob_sha": "150e373976d09d33194e1bcb1e342af790b4f24a",
+      "source_url": "https://github.com/planetaryhablab/Ohio-SETI/blob/main/oseti_19770815_220410.jpg"
+    },
+    {
+      "file": "oseti_19770815_220410.extended.pdf",
+      "bytes": 17796,
+      "sha256": "50a6cc8a876fd87e983c32c3c3a5e277fb1e192ad8ed8db12f953f5689fd0333",
+      "upstream_git_blob_sha": "b3e7c3311c406c448a7185af63da44418045ef77",
+      "repo_blob_sha": "b3e7c3311c406c448a7185af63da44418045ef77",
+      "source_url": "https://github.com/planetaryhablab/Ohio-SETI/blob/main/oseti_19770815_220410.extended.pdf"
+    },
+    {
+      "file": "oseti_19770815_220410.sav",
+      "bytes": 189372,
+      "sha256": "122cca196f7bf89a056fe7f9ed0bf7292ee89edb4c8e0c551d0cc4295bcd4bed",
+      "upstream_git_blob_sha": "c52d25aba0f097c6bf604d044ed96a9abca7b1fa",
+      "repo_blob_sha": "c52d25aba0f097c6bf604d044ed96a9abca7b1fa",
+      "source_url": "https://github.com/planetaryhablab/Ohio-SETI/blob/main/oseti_19770815_220410.sav"
+    }
+  ]
+}
