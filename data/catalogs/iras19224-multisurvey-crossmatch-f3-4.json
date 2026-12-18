@@ -281,5 +281,35 @@
     "leading_optical_crossmatch": "USNO-B1.0 0629-1065399 / NOMAD 0629-1139799 / Gaia DR3 6765778040549357696 / Pan-STARRS DR2 75562913955590531",
     "paper_cited_neighbour": "USNO-B1.0 0629-1065389 / NOMAD 0629-1139789",
     "interpretation": "The Gontcharov-cited USNO/NOMAD identifiers point to a distinct nearby source, not the closest Gaia/PS1 point source to the published candidate coordinate. Resolve the historical image and original catalogue cross-identification before assigning a unique optical counterpart."
+  },
+  "synchrotron_extrapolation_test": {
+    "model": "single unbroken power law S_nu proportional to nu^alpha",
+    "normalization": {
+      "frequency_mhz": 1420.7256,
+      "flux_jy": 100
+    },
+    "anchor": {
+      "wavelength_um": 100,
+      "frequency_hz": 2997924580000,
+      "flux_jy": 1.175,
+      "fqual": 3
+    },
+    "fitted_alpha": -0.58056013,
+    "implied_flux_at_iras_upper_limit_bands_jy": {
+      "60um": 0.8734566,
+      "25um": 0.5254191,
+      "12um": 0.3431209
+    },
+    "observed_iras_psc_upper_limits_jy": {
+      "60um": 0.4,
+      "25um": 0.3826,
+      "12um": 0.25
+    },
+    "predicted_to_limit_ratio": {
+      "60um": 2.18364,
+      "25um": 1.37329,
+      "12um": 1.37248
+    },
+    "verdict": "A single unbroken power law normalized to 1.175 Jy at 100 μm and 100 Jy at 1420.7256 MHz predicts fluxes above all three IRAS upper limits. This disfavors the simple extrapolation used to motivate the ~100 Jy estimate. Spectral curvature, distinct components or time variability could alter the conclusion, but would require additional evidence."
   }
 }
