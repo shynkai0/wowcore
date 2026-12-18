@@ -286,3 +286,87 @@ The most defensible current interpretation is that IRAS 19224-2707 is a real inf
 - Inspect IRAS scan/working-survey data and the 100 μm cirrus background to determine whether the PSC flux could be affected by diffuse emission.
 - Query RACS and other southern radio continuum products at the exact IRAS and Gaia positions.
 - Only after the physical counterpart is resolved should the candidate's position be compared against the two conflicting Big Ear east-pointing solutions.
+
+
+## 13. Critical catalogue-identity discrepancy: USNO-B1.0 / NOMAD
+
+A 30″ cone query of USNO-B1.0 through IRSA Gator returned 20 nearby entries. A VizieR cone query of NOMAD-1 (I/297/out) independently exposed the cross-identification fields and revealed that two adjacent USNO objects must be distinguished.
+
+### 13.1 The closest optical counterpart is not the identifier cited in the 2011 paper
+
+The closest USNO-B1.0 entry to the published candidate coordinate is:
+
+**USNO-B1.0 0629-1065399 = NOMAD 0629-1139799**
+
+- Position: RA 291.395525°, Dec −27.033031°
+- USNO mean plate epoch: 1975.2
+- Separation from Gontcharov's rounded published coordinate: 1.344″
+- Separation from Gaia DR3 6765778040549357696: **0.549″**
+- USNO proper motion: +24±16 mas/yr in RA*cos(Dec), +18±7 mas/yr in Dec
+- Photometry: B1=18.61, R1=18.95, B2=20.21, R2=18.78, I=18.22
+- NOMAD B=20.210, R=18.780
+
+This entry is a strong positional/photometric match to the Gaia–Pan-STARRS source. Its USNO proper-motion estimate is much lower than 0.2″/yr and has large uncertainties. Gaia's measured motion is also small; the two estimates are not perfectly consistent, but the difference is far less extreme than the other nearby entry.
+
+### 13.2 The identifier actually cited by Gontcharov is a different nearby object
+
+The paper explicitly cites:
+
+**USNO-B1.0 0629-1065389 = NOMAD 0629-1139789**
+
+Its catalogue record is:
+
+- Position: RA 291.394412°, Dec −27.032212°
+- USNO mean plate epoch: 1974.1
+- Separation from the published candidate coordinate: 4.992″
+- Separation from Gaia DR3 6765778040549357696: 5.109″
+- Separation from the second Gaia source 6765778040549360128: 2.795″
+- USNO proper motion: +388±123 mas/yr in RA*cos(Dec), −78±46 mas/yr in Dec
+- Photometry: R1=18.17, B2=21.14, I=18.50
+- Position errors in the USNO row: 999 mas in both coordinates
+
+This is the high-proper-motion object that appears to underpin the historical motion claim. It is not the closest optical object to the rounded published coordinate and is distinct from the Gaia–PS1 source at 0.55″ from USNO-B1.0 0629-1065399.
+
+### 13.3 NOMAD does not independently validate the USNO proper motion
+
+The NOMAD rows explicitly carry the corresponding USNO-B1.0 identifiers. NOMAD is a merged catalogue built from source catalogues including USNO-B1.0; for these entries, the same proper-motion values are inherited from the same underlying USNO record. Counting USNO-B1.0 and NOMAD as two independent measurements would be incorrect.
+
+### 13.4 Test of the high-motion hypothesis
+
+If the USNO-B1.0 0629-1065389 motion (+388, −78 mas/yr) is linearly propagated from its mean epoch 1974.1 to Gaia epoch 2016.0, the predicted position is approximately:
+
+- RA = 291.399481754°
+- Dec = −27.033119833°
+
+A Gaia DR3 cone query of 10″ around that predicted position returned three sources. The nearest is Gaia DR3 6765777834390929792:
+
+- Gaia position: RA 291.400123648°, Dec −27.032666304°
+- Separation from the USNO-predicted position: approximately 2.63″
+- Gaia proper motion: +1.767±0.159 mas/yr in RA*cos(Dec), −4.879±0.150 mas/yr in Dec
+- RUWE=0.932
+- G=18.208, BP=18.619, RP=17.649
+
+This Gaia source has an extremely precise Pan-STARRS DR2 counterpart (PSO J291.4001-27.0327, separation about 0.02″), with g=18.6977, r=18.1922, i=18.0062, z=17.9311, y=17.9157. Its red optical brightness is consistent with the USNO R≈18.17 measurement, but its Gaia proper motion is nowhere near +388, −78 mas/yr.
+
+The 2.63″ positional residual is within the broad uncertainty expected after propagating the USNO row's large position and proper-motion errors over 41.9 years. It is therefore a plausible positional association, but the high USNO proper motion is not confirmed by Gaia. This suggests a plate-based motion error, source blending, or a catalogue cross-identification problem.
+
+### 13.5 Revised identity interpretation
+
+There are at least two nearby optical sources in the IRAS positional region:
+
+- A Gaia/PS1 source associated positionally with USNO-B1.0 0629-1065399 / NOMAD 0629-1139799, only 0.55″ from the Gaia source and 1.34″ from the rounded historical coordinate.
+- A separate, nearby source identified by the paper as USNO-B1.0 0629-1065389 / NOMAD 0629-1139789, with a large and Gaia-unconfirmed USNO proper motion.
+
+The paper's cited cross-identification may refer to the second object even though the first object is closer to the published coordinate. This is now the main identity ambiguity to resolve with the original ESO-MAMA/DSS image and catalogue source images.
+
+**F3.4 decision:** a strong provisional optical counterpart to the nominal candidate coordinate has emerged, but the 2011 paper's explicit USNO/NOMAD identifier is a different nearby source. Do not attribute the historical high proper motion to the Gaia–PS1 counterpart. Do not claim the IRAS emitter, either optical source, and Wow! signal are physically identical.
+
+### 13.6 Data and provenance
+
+- USNO-B1.0 cone query: IRSA Gator `catalog=usno_b1`, 30″ radius.
+- NOMAD-1 cone query: VizieR `I/297/out`, 30″ radius.
+- Gaia query around high-motion propagated position: Gaia@AIP `gaiadr3.gaia_source`, 10″ radius.
+- Pan-STARRS DR2 query around Gaia DR3 6765777834390929792: MAST PS1DR2OBJECTS, 10″ radius.
+- Compact records: `data/catalogs/iras19224-multisurvey-crossmatch-f3-4.json`.
+- NOMAD catalogue description and provenance: https://cdsarc.cds.unistra.fr/viz-bin/cat/I/297
+- USNO-B1.0/NOMAD relationship: https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=I/297/out
