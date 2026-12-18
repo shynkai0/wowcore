@@ -370,3 +370,42 @@ The paper's cited cross-identification may refer to the second object even thoug
 - Compact records: `data/catalogs/iras19224-multisurvey-crossmatch-f3-4.json`.
 - NOMAD catalogue description and provenance: https://cdsarc.cds.unistra.fr/viz-bin/cat/I/297
 - USNO-B1.0/NOMAD relationship: https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=I/297/out
+
+
+## 14. Quantitative test of the historical 100 Jy radio extrapolation
+
+The IRAS PSC record has one high-quality measurement at 100 μm (1.175 Jy) and upper limits at 60, 25 and 12 μm. We can test whether a single, unbroken synchrotron-like power law can simultaneously pass through the 100 μm detection and the historical estimate of 100 Jy at the Wow frequency.
+
+Assume:
+
+```
+S_nu = S_100 * (nu / nu_100)^alpha
+```
+
+with:
+
+- (S_{100}=1.175) Jy at 100 μm
+- (S_{1420.7256}=100) Jy at 1420.7256 MHz
+
+The required spectral index is:
+
+[
+alpha =
+rac{ln(100/1.175)}
+{ln(1.4207256	imes10^9 / (c/100mu m))}
+= -0.58056
+]
+
+That model predicts:
+
+| IRAS band | Predicted flux | IRAS PSC upper limit | Predicted / limit |
+|---|---:|---:|---:|
+| 60 μm | 0.8735 Jy | 0.4000 Jy | 2.184 |
+| 25 μm | 0.5254 Jy | 0.3826 Jy | 1.373 |
+| 12 μm | 0.3431 Jy | 0.2500 Jy | 1.372 |
+
+The single-power-law model normalized to 100 Jy at 1420.7256 MHz exceeds all three IRAS upper limits. Therefore, **the simple unbroken power-law extrapolation to ~100 Jy is inconsistent with the actual IRAS PSC quality flags and flux limits**.
+
+This does not prove that no transient radio pulse can originate in the region. A curved spectrum, multiple emission components, time variability, or a distinct trigger source could change the relationship between the far-infrared catalogue measurement and a short radio burst. But the original ~100 Jy estimate cannot be treated as an observationally supported persistent radio flux, and the current PSC data do not validate the claimed synchrotron spectrum.
+
+The computation is reproducible from the values stored in `data/catalogs/iras19224-multisurvey-crossmatch-f3-4.json`.
