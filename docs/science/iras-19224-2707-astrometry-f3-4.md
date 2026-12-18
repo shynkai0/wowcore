@@ -105,3 +105,85 @@ python tools/query_iras_gaia_dr3.py --radius-arcmin 2.0
 GitHub Actions workflow: `.github/workflows/wow-iras-gaia-f3-4.yml`. It runs on changes to the query implementation or manually via workflow dispatch, validates the JSON response and uploads the result as a 30-day artifact.
 
 **Phase verdict:** F3.4 infrastructure is committed; scientific identification remains pending the live Gaia query and image/catalogue validation. No new physical claim about IRAS 19224-2707 is established yet.
+
+
+## 11. Live Gaia DR3 cone-search result (AIP mirror)
+
+**Execution:** 2026-12-18 UTC  
+**Service:** Gaia@AIP Simple Cone Search, table `gaiadr3.gaia_source`  
+**Query centre:** (291.3958333333°, −27.0327777778°)  
+**Radius:** 10 arcsec  
+**Response:** 3 Gaia DR3 sources.
+
+The query was successfully executed against the Gaia@AIP cone-search endpoint. This is a direct catalogue response, not an inference from indexed web snippets. The compact, selected-field result is preserved in:
+
+`data/gaia/iras19224-gaia-dr3-cone-10arcsec.json`
+
+### 11.1 Candidate rows
+
+| Gaia DR3 source_id | Separation from published coordinate (2016 comparison) | G | BP | RP | Parallax (mas) | Proper motion (mas/yr) | RUWE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 6765778040549357696 | **1.643″** | 18.993 | 19.596 | 18.162 | −0.529 ± 0.286 | 5.605 | 1.098 |
+| 6765778040549360128 | 7.512″ | 19.260 | 19.782 | 18.704 | +0.312 ± 0.321 | 9.564 | 0.916 |
+| 6765778040549353856 | 8.950″ | 20.764 | 21.119 | 20.166 | −0.694 ± 1.161 | 10.481 | 1.028 |
+
+The first source has the smallest angular separation and its Gaia RP magnitude is broadly compatible with the historical R≈18 description. This makes it the **leading positional cross-match**, not a confirmed identification. Gaia G/BP/RP and photographic B/R are different passbands and must not be compared as exact equivalents.
+
+### 11.2 Parallax and distance
+
+For the nearest source:
+
+[
+arpi/sigma_arpi = -0.52894/0.28621 = -1.848
+]
+
+The parallax is not a significant positive measurement. It does **not** support a reliable geometric distance. No radial velocity is present for this source in the returned Gaia DR3 record. Therefore, the earlier conditional distance scenarios (300, 500, 1000 pc) remain scenarios, not measured distances.
+
+### 11.3 Proper-motion conflict
+
+The nearest Gaia source has:
+
+- `pmra` = +3.938 ± 0.307 mas/yr
+- `pmdec` = −3.988 ± 0.291 mas/yr
+- Total proper motion = 5.605 mas/yr = 0.005605 arcsec/yr
+
+Gontcharov's historical estimate was μ≈0.2±0.1 arcsec/yr (100–300 mas/yr). The Gaia candidate's motion is about 35.7 times smaller than the central historical estimate and outside the quoted historical interval by a large margin. The second candidate is also far below the historical estimate (9.564 mas/yr).
+
+This discrepancy is a major warning: either the historical proper-motion estimate was unreliable, the Gaia object is not the same optical object, or the catalogue cross-identification/coordinate epochs have not been correctly reconciled. We must not carry the 0.2″/yr value forward as a confirmed property.
+
+### 11.4 First-order 1977 back-propagation
+
+For the nearest source, using Gaia reference epoch 2016.0 and a simple linear tangent-plane motion over −39 years:
+
+- Eastward displacement: −0.1536″
+- Northward displacement: +0.1555″
+- Total displacement: ≈0.2186″
+- Propagated position: RA 291.3955327429°, Dec −27.0331315461°
+- Separation from the historical published coordinate: ≈1.597″
+
+The source remains close to the historical coordinate after this first-order propagation. This is a useful positional consistency check, but it is **not** a validated 1977 counterpart: the epoch and uncertainty of the underlying photographic/catalogue coordinate are unresolved, and the calculation does not propagate the full Gaia astrometric covariance or account for perspective acceleration.
+
+### 11.5 Updated decision
+
+- **Gaia search:** successful; three sources within 10″.
+- **Leading candidate:** Gaia DR3 6765778040549357696, at 1.643″.
+- **Counterpart identity:** unresolved; retain as a provisional positional match only.
+- **Distance:** unavailable from this parallax measurement.
+- **Radial velocity:** unavailable.
+- **Historical high proper motion:** not corroborated; strong inconsistency with the closest Gaia match.
+- **1977 position:** preliminary linear propagation only; not yet suitable for final beam-coupling calculations.
+
+### 11.6 Next required checks
+
+1. Resolve the original USNO-B1.0/NOMAD plate epochs and position uncertainties.
+2. Query the exact Gaia source_id against 2MASS, Pan-STARRS/DECaPS, VISTA/UKIDSS where covered, and WISE; compare colours and source morphology.
+3. Inspect the ESO-MAMA/DSS image and establish whether the 10″ feature is centred on, offset from, or unrelated to the Gaia point source.
+4. Check Gaia's local source neighbourhood and image-level diagnostics for blending or duplicated detections.
+5. Query NVSS/RACS/SUMSS/VLASS and H I archives independently of the optical cross-match.
+6. Revisit the Big Ear beam model only after the pointing-centre discrepancy and candidate coordinates are reconciled.
+
+### 11.7 Data source
+
+- Gaia@AIP cone-search documentation and API endpoint: https://gaia.aip.de/cms/services/cone-search/
+- Executed query URL: https://gaia.aip.de/conesearch/api/gaiadr3.gaia_source/?RA=291.3958333333&DEC=-27.0327777778&SR=0.0027777778&VERB=3
+- Gaia DR3 archive and release documentation: https://gea.esac.esa.int/archive/
