@@ -158,5 +158,128 @@
     "iras_psc_doi": "https://doi.org/10.26131/IRSA4",
     "iras_fqual_definition": "https://heasarc.gsfc.nasa.gov/W3Browse/iras/iraspsc.html",
     "nvss_catalog": "https://cdsarc.cds.unistra.fr/viz-bin/ReadMe/VIII/65?format=html"
+  },
+  "usno_b1": {
+    "catalogue": "USNO-B1.0 (IRSA Gator, usno_b1)",
+    "query_center_deg": {
+      "ra": 291.3958333333,
+      "dec": -27.0327777778
+    },
+    "radius_arcsec": 30,
+    "rows_returned": 20,
+    "records": [
+      {
+        "usno_b1": "0629-1065399",
+        "ra_deg": 291.395525,
+        "dec_deg": -27.033031,
+        "mean_plate_epoch": 1975.2,
+        "position_error_mas": {
+          "ra": 478,
+          "dec": 209
+        },
+        "proper_motion_masyr": {
+          "ra": 24,
+          "dec": 18
+        },
+        "proper_motion_error_masyr": {
+          "ra": 16,
+          "dec": 7
+        },
+        "fit_error_units_100mas": {
+          "ra": 5,
+          "dec": 2
+        },
+        "magnitudes": {
+          "b1": 18.61,
+          "r1": 18.95,
+          "b2": 20.21,
+          "r2": 18.78,
+          "i": 18.22
+        },
+        "separation_from_historical_position_arcsec": 1.344,
+        "separation_from_gaia_primary_arcsec": 0.549,
+        "assessment": "Best astrometric match to the Gaia/PS1 optical source among the two adjacent USNO entries; PM estimate is low-precision and not independent of NOMAD."
+      },
+      {
+        "usno_b1": "0629-1065389",
+        "ra_deg": 291.394412,
+        "dec_deg": -27.032212,
+        "mean_plate_epoch": 1974.1,
+        "position_error_mas": {
+          "ra": 999,
+          "dec": 999
+        },
+        "proper_motion_masyr": {
+          "ra": 388,
+          "dec": -78
+        },
+        "proper_motion_error_masyr": {
+          "ra": 123,
+          "dec": 46
+        },
+        "fit_error_units_100mas": {
+          "ra": 9,
+          "dec": 9
+        },
+        "magnitudes": {
+          "b1": null,
+          "r1": 18.17,
+          "b2": 21.14,
+          "r2": null,
+          "i": 18.5
+        },
+        "separation_from_historical_position_arcsec": 4.992,
+        "separation_from_gaia_primary_arcsec": 5.109,
+        "separation_from_gaia_secondary_arcsec": 2.795,
+        "assessment": "This is the exact USNO-B1.0 identifier cited by Gontcharov. Its very large proper motion is not corroborated by nearby Gaia candidates and its positional errors are large; possible source confusion or spurious plate-based motion."
+      }
+    ],
+    "note": "The adjacent 0629-1065399 and 0629-1065389 records are distinct sources. They must not be conflated."
+  },
+  "nomad": {
+    "catalogue": "NOMAD-1, VizieR I/297/out",
+    "query_center_deg": {
+      "ra": 291.3958333333,
+      "dec": -27.0327777778
+    },
+    "radius_arcsec": 30,
+    "relevant_records": [
+      {
+        "nomad_id": "0629-1139799",
+        "usno_b1": "0629-1065399",
+        "ra_deg": 291.395525,
+        "dec_deg": -27.0330306,
+        "separation_from_historical_position_arcsec": 1.343,
+        "pmra_masyr": 24,
+        "pmra_error_masyr": 16,
+        "pmdec_masyr": 18,
+        "pmdec_error_masyr": 7,
+        "b_mag": 20.21,
+        "r_mag": 18.78,
+        "nearest_gaia_source_id": "6765778040549357696",
+        "gaia_separation_arcsec": 0.549
+      },
+      {
+        "nomad_id": "0629-1139789",
+        "usno_b1": "0629-1065389",
+        "ra_deg": 291.3944111,
+        "dec_deg": -27.0322111,
+        "separation_from_historical_position_arcsec": 4.997,
+        "pmra_masyr": 388,
+        "pmra_error_masyr": 123,
+        "pmdec_masyr": -78,
+        "pmdec_error_masyr": 46,
+        "b_mag": 21.14,
+        "r_mag": 18.17,
+        "nearest_gaia_source_id": "6765778040549360128",
+        "gaia_separation_arcsec": 2.795
+      }
+    ],
+    "independence_note": "NOMAD is a merged catalogue and these rows explicitly reference their USNO-B1.0 identifiers. For these entries, NOMAD and USNO-B1.0 are not independent confirmations of the same proper-motion measurement."
+  },
+  "key_identity_update": {
+    "leading_optical_crossmatch": "USNO-B1.0 0629-1065399 / NOMAD 0629-1139799 / Gaia DR3 6765778040549357696 / Pan-STARRS DR2 75562913955590531",
+    "paper_cited_neighbour": "USNO-B1.0 0629-1065389 / NOMAD 0629-1139789",
+    "interpretation": "The Gontcharov-cited USNO/NOMAD identifiers point to a distinct nearby source, not the closest Gaia/PS1 point source to the published candidate coordinate. Resolve the historical image and original catalogue cross-identification before assigning a unique optical counterpart."
   }
 }
