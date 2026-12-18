@@ -187,3 +187,102 @@ The source remains close to the historical coordinate after this first-order pro
 - Gaia@AIP cone-search documentation and API endpoint: https://gaia.aip.de/cms/services/cone-search/
 - Executed query URL: https://gaia.aip.de/conesearch/api/gaiadr3.gaia_source/?RA=291.3958333333&DEC=-27.0327777778&SR=0.0027777778&VERB=3
 - Gaia DR3 archive and release documentation: https://gea.esac.esa.int/archive/
+
+
+## 12. Multi-survey cross-match: Pan-STARRS, IRAS, 2MASS, WISE and NVSS
+
+This follow-up was executed against public catalogue services on 2026-12-18 UTC. Selected results are stored in `data/catalogs/iras19224-multisurvey-crossmatch-f3-4.json`.
+
+### 12.1 Pan-STARRS DR2 confirms the Gaia point source
+
+A Pan-STARRS DR2 mean-object cone query centred on the leading Gaia source, radius 10″, returned six objects. The nearest match is:
+
+- PS1 object: `PSO J291.3956-27.0332`
+- Object ID: `75562913955590531`
+- Position: RA 291.395569040257°, Dec −27.033174904173°
+- Separation from Gaia DR3 6765778040549357696: **0.0372″**
+- Separation from the old published IRAS candidate coordinate: **1.662″**
+- Total detections: 62; stacked detections: 5
+- PSF magnitudes: g=19.9598±0.0308, r=18.9515±0.0105, i=18.5775±0.0083, z=18.3626±0.0131, y=18.2453±0.0237.
+
+This is a strong Gaia–Pan-STARRS positional cross-match. It confirms that the nearest Gaia source is a real optical point source with repeated detections. It does not, by itself, prove that the star is the IRAS infrared emitter or the Wow! signal source.
+
+The PS1 r magnitude is approximately 0.95 mag fainter than the historical R≈18 estimate. Passband differences, photographic calibration, extinction, blending and the uncertain old coordinate prevent treating this as an automatic rejection, but the photometric difference should remain in the error budget.
+
+### 12.2 IRAS PSC resolves the infrared catalogue source
+
+IRSA Gator returned exactly one IRAS PSC v2.1 source within 60″:
+
+- Name: **IRAS 19224-2707**
+- Position: RA 291.394073°, Dec −27.032682°
+- Separation from historical candidate coordinate: 5.643″
+- Separation from the leading Gaia source: 5.150″
+- 95% positional error ellipse: semi-major 27″, semi-minor 18″, position angle 83°
+- HCON sightings: 3
+- Confusion flag: 0
+- Cirrus fields: CIRR1=2, CIRR2=5, CIRR3=31 MJy/sr
+
+Fluxes and quality flags:
+
+| Band | Catalogue flux | FQUAL | Meaning |
+|---|---:|---:|---|
+| 12 μm | 0.250 Jy | 1 | Upper limit |
+| 25 μm | 0.3826 Jy | 1 | Upper limit |
+| 60 μm | 0.400 Jy | 1 | Upper limit |
+| 100 μm | 1.175 Jy | 3 | High-quality measurement |
+
+For the IRAS PSC, FQUAL=1 means upper limit, 2 means moderate quality and 3 means high quality. Therefore, only the 100 μm value is a high-quality flux measurement. The three shorter-wavelength entries are not detections.
+
+**Scientific consequence:** these PSC data do not define a reliable four-band infrared spectral-energy distribution. In particular, they do not support a measured power-law slope that can be confidently extrapolated from infrared wavelengths down to 1420 MHz. This materially weakens the old ~100 Jy estimate as evidence for a persistent synchrotron source. The IRAS source itself is real in the PSC, but the radio estimate remains a model-dependent extrapolation, not a radio measurement.
+
+The PSC position is consistent with both the Gaia/PS1 point source and a nearby AllWISE source inside the relatively broad IRAS error ellipse. The association is plausible, not unique at the physical-emitter level.
+
+### 12.3 2MASS and AllWISE
+
+- 2MASS PSC: **zero** point-source rows within 20″ of the provisional Gaia source.
+- AllWISE: two rows within 10″ of the Gaia source.
+
+The nearest AllWISE source is `J192534.81-270157.6` at RA 291.3950428°, Dec −27.0326915°:
+
+- Separation from Gaia source: 2.450″
+- Separation from historical candidate coordinate: 2.554″
+- W1=15.885±0.050 mag, S/N=21.5
+- W2=15.788±0.136 mag, S/N=8.0
+- W3=12.514 mag, S/N=−1
+- W4=8.363 mag, S/N=1.5
+- Quality flags: ABUU
+- Contamination flags: 0000; extended-source flag 0.
+
+Only W1 is a strong detection; W2 is a moderate detection. W3 and W4 are upper-limit/low-significance measurements and must not be treated as secure fluxes. The absence of a 2MASS PSC source within 20″ is a catalogue non-detection, not proof that the object has no near-infrared emission.
+
+The AllWISE centroid lies close to the old IRAS position, but its W3/W4 data do not provide a reliable mid/far-infrared spectrum. It is not enough to establish that the Gaia point source is the sole contributor to the IRAS beam.
+
+### 12.4 NVSS 1.4 GHz check
+
+A VizieR Simple Cone Search of the NVSS catalogue (VIII/65/nvss), centred on the leading Gaia source with a 3′ radius, returned **zero catalogue rows**.
+
+NVSS covers declinations north of −40°, so this target is within its footprint. The survey has approximately 45″ FWHM resolution and catalogue sensitivity around 2.5 mJy. No persistent catalogued 1.4 GHz source is present within the queried 3′ region.
+
+This is a meaningful constraint against the candidate being a steady, extremely bright (~100 Jy) 1.4 GHz continuum emitter. It does **not** exclude an intermittent transient that was inactive during the NVSS observations, and it does not rule out an unrelated trigger source in the H I superradiance hypothesis.
+
+### 12.5 Revised assessment
+
+The multi-survey evidence now supports the following hierarchy:
+
+1. **IRAS PSC identity:** confirmed as a catalogue source, with its centroid 5.643″ from the old published coordinate.
+2. **Optical object near the candidate:** a Gaia DR3 source at 1.643″, independently matched to a Pan-STARRS DR2 point source within 0.037″.
+3. **Infrared association:** an AllWISE source is within 2.554″ of the historical candidate coordinate and 3.110″ of the IRAS PSC centroid; only W1/W2 are reliable detections.
+4. **Near-infrared:** no 2MASS PSC counterpart within 20″ of the Gaia source.
+5. **Radio continuum:** no NVSS catalogue source within 3′.
+6. **Astrometric motion:** the Gaia proper motion is far below the old 0.2±0.1″/yr estimate.
+7. **Distance and radial velocity:** still unavailable from the provisional Gaia source.
+
+The most defensible current interpretation is that IRAS 19224-2707 is a real infrared catalogue source in a region containing a faint optical point source and a nearby WISE detection. The exact physical association among these detections is not yet proven. The historical high-proper-motion claim and the persistent 100 Jy synchrotron extrapolation are both unsupported by the modern cross-match evidence.
+
+### 12.6 Next actions
+
+- Query USNO-B1.0 and NOMAD records directly and retrieve the underlying plate epochs/uncertainties.
+- Obtain the original ESO-MAMA/DSS cutout and compare its morphology with the Gaia/PS1/WISE positions.
+- Inspect IRAS scan/working-survey data and the 100 μm cirrus background to determine whether the PSC flux could be affected by diffuse emission.
+- Query RACS and other southern radio continuum products at the exact IRAS and Gaia positions.
+- Only after the physical counterpart is resolved should the candidate's position be compared against the two conflicting Big Ear east-pointing solutions.
