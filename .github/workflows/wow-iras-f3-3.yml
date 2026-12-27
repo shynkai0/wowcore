@@ -1,0 +1,48 @@
+name: WOW IRAS candidate physics F3.3
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "research/**"
+    paths:
+      - ".github/workflows/wow-iras-f3-3.yml"
+      - "tools/analyze_iras_candidate.py"
+      - "docs/science/iras-19224-2707-physics-f3-3.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wow-iras-f3-3-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  calculate:
+    name: Reproduce IRAS 19224-2707 calculations
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run deterministic calculations
+        run: |
+          mkdir -p reports/iras-candidate-f3-3
+          python tools/analyze_iras_candidate.py > reports/iras-candidate-f3-3/iras-19224-2707-f3-3.json
+          python -m json.tool reports/iras-candidate-f3-3/iras-19224-2707-f3-3.json > /dev/null
+
+      - name: Upload F3.3 results
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-iras-19224-2707-f3-3-${{ github.run_id }}
+          path: reports/iras-candidate-f3-3/iras-19224-2707-f3-3.json
+          if-no-files-found: error
+          retention-days: 30

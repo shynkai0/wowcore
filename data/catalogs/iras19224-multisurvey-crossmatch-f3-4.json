@@ -1,0 +1,315 @@
+{
+  "execution_utc": "2026-12-18",
+  "target": {
+    "designation": "IRAS 19224-2707",
+    "historical_position_j2000_deg": {
+      "ra": 291.3958333333333,
+      "dec": -27.0327777777778
+    },
+    "provisional_gaia_source_id": "6765778040549357696"
+  },
+  "panstarrs_dr2": {
+    "service": "MAST Pan-STARRS DR2 mean-object catalogue",
+    "query_center_deg": {
+      "ra": 291.39558064018246,
+      "dec": -27.033174746062993
+    },
+    "radius_arcsec": 10,
+    "rows_returned": 6,
+    "closest_match": {
+      "objid": "75562913955590531",
+      "designation": "PSO J291.3956-27.0332",
+      "ra_deg": 291.395569040257,
+      "dec_deg": -27.0331749041727,
+      "separation_from_gaia_arcsec": 0.0372,
+      "separation_from_historical_position_arcsec": 1.662,
+      "detections_total": 62,
+      "stack_detections": 5,
+      "g_psf_mag": 19.9598,
+      "g_psf_mag_error": 0.030754,
+      "r_psf_mag": 18.9515,
+      "r_psf_mag_error": 0.010469,
+      "i_psf_mag": 18.5775,
+      "i_psf_mag_error": 0.008349,
+      "z_psf_mag": 18.3626,
+      "z_psf_mag_error": 0.013068,
+      "y_psf_mag": 18.2453,
+      "y_psf_mag_error": 0.023704
+    },
+    "note": "Strong catalogue-level astrometric cross-match to the nearest Gaia source. This confirms the Gaia point source is real in PS1, but does not alone prove it is the IRAS emitter."
+  },
+  "iras_psc": {
+    "service": "NASA/IPAC IRSA Gator",
+    "catalogue": "IRAS Point Source Catalog v2.1 (iraspsc)",
+    "query_radius_arcsec": 60,
+    "rows_returned": 1,
+    "source_name": "19224-2707",
+    "ra_deg": 291.394073,
+    "dec_deg": -27.032682,
+    "separation_from_historical_position_arcsec": 5.6434,
+    "separation_from_gaia_primary_arcsec": 5.1497,
+    "error_ellipse_95pct_semimajor_arcsec": 27,
+    "error_ellipse_95pct_semiminor_arcsec": 18,
+    "position_angle_deg": 83,
+    "confirmed_sightings_hcon": 3,
+    "flux_jy": {
+      "12um": 0.25,
+      "25um": 0.3826,
+      "60um": 0.4,
+      "100um": 1.175
+    },
+    "flux_quality": {
+      "12um": 1,
+      "25um": 1,
+      "60um": 1,
+      "100um": 3
+    },
+    "confusion_flag": "0",
+    "cirrus_flags": {
+      "cirr1": 2,
+      "cirr2": 5,
+      "cirr3_mjy_sr": 31
+    },
+    "interpretation": "Only the 100 μm band has high-quality flux; 12, 25 and 60 μm values are upper limits. The IRAS PSC spectral energy distribution therefore does not establish a synchrotron slope."
+  },
+  "iras_fsc": {
+    "catalogue": "IRAS Faint Source Catalog v2.0 (irasfsc)",
+    "query_radius_arcsec": 60,
+    "rows_returned": 0
+  },
+  "twomass_psc": {
+    "catalogue": "2MASS All-Sky Point Source Catalog (fp_psc)",
+    "query_center_deg": {
+      "ra": 291.39558064018246,
+      "dec": -27.033174746062993
+    },
+    "radius_arcsec": 20,
+    "rows_returned": 0,
+    "interpretation": "No point-source catalogue entry within 20 arcsec of the provisional Gaia source; this is a catalogue non-detection, not proof of no near-infrared emission."
+  },
+  "allwise": {
+    "catalogue": "AllWISE Source Catalog (allwise_p3as_psd)",
+    "query_radius_arcsec": 10,
+    "rows_returned": 2,
+    "nearest": {
+      "designation": "J192534.81-270157.6",
+      "ra_deg": 291.3950428,
+      "dec_deg": -27.0326915,
+      "separation_from_gaia_arcsec": 2.4497,
+      "separation_from_historical_position_arcsec": 2.554,
+      "w1_mag": 15.885,
+      "w1_error": 0.05,
+      "w1_snr": 21.5,
+      "w2_mag": 15.788,
+      "w2_error": 0.136,
+      "w2_snr": 8,
+      "w3_mag": 12.514,
+      "w3_snr": -1,
+      "w4_mag": 8.363,
+      "w4_snr": 1.5,
+      "photometric_quality": "ABUU",
+      "contamination_flags": "0000",
+      "extended_source_flag": 0,
+      "variability_flag": "0nnn",
+      "interpretation": "W1 is a good detection and W2 is a moderate detection; W3 and W4 are upper limits/low-significance values, not secure flux measurements."
+    },
+    "second": {
+      "designation": "J192534.76-270207.4",
+      "ra_deg": 291.3948682,
+      "dec_deg": -27.0353958,
+      "separation_from_gaia_arcsec": 8.3316,
+      "w1_mag": 16.474,
+      "w1_error": 0.074,
+      "w1_snr": 14.6,
+      "w2_mag": 16.582,
+      "w2_snr": 1.8,
+      "w3_mag": 12.558,
+      "w3_snr": -0.7,
+      "w4_mag": 8.815,
+      "w4_snr": 0,
+      "photometric_quality": "AUUU"
+    }
+  },
+  "nvss": {
+    "catalogue": "NRAO VLA Sky Survey (NVSS), 1.4 GHz",
+    "service": "VizieR VIII/65/nvss",
+    "query_center_deg": {
+      "ra": 291.39558064018246,
+      "dec": -27.033174746062993
+    },
+    "radius_arcmin": 3,
+    "rows_returned": 0,
+    "survey_context": "NVSS covers declinations north of -40 degrees; approximately 45 arcsec resolution and catalogue source threshold around 2.5 mJy.",
+    "interpretation": "No catalogued persistent 1.4 GHz NVSS source within 3 arcmin. This does not exclude a rare transient pulse, but it argues against a steady ~100 Jy continuum source."
+  },
+  "key_geometry_arcsec": {
+    "historical_position_to_gaia": 1.6428,
+    "historical_position_to_panstarrs": 1.662,
+    "gaia_to_panstarrs": 0.0372,
+    "historical_position_to_allwise": 2.554,
+    "gaia_to_allwise": 2.4497,
+    "iras_psc_centroid_to_gaia": 5.1497,
+    "iras_psc_centroid_to_allwise": 3.11
+  },
+  "references": {
+    "gaia_aip": "https://gaia.aip.de/cms/services/cone-search/",
+    "panstarrs_api": "https://catalogs.mast.stsci.edu/docs/panstarrs.html",
+    "irsa_gator": "https://irsa.ipac.caltech.edu/onlinehelp/catalogs/catalogs/api.html",
+    "iras_psc_doi": "https://doi.org/10.26131/IRSA4",
+    "iras_fqual_definition": "https://heasarc.gsfc.nasa.gov/W3Browse/iras/iraspsc.html",
+    "nvss_catalog": "https://cdsarc.cds.unistra.fr/viz-bin/ReadMe/VIII/65?format=html"
+  },
+  "usno_b1": {
+    "catalogue": "USNO-B1.0 (IRSA Gator, usno_b1)",
+    "query_center_deg": {
+      "ra": 291.3958333333,
+      "dec": -27.0327777778
+    },
+    "radius_arcsec": 30,
+    "rows_returned": 20,
+    "records": [
+      {
+        "usno_b1": "0629-1065399",
+        "ra_deg": 291.395525,
+        "dec_deg": -27.033031,
+        "mean_plate_epoch": 1975.2,
+        "position_error_mas": {
+          "ra": 478,
+          "dec": 209
+        },
+        "proper_motion_masyr": {
+          "ra": 24,
+          "dec": 18
+        },
+        "proper_motion_error_masyr": {
+          "ra": 16,
+          "dec": 7
+        },
+        "fit_error_units_100mas": {
+          "ra": 5,
+          "dec": 2
+        },
+        "magnitudes": {
+          "b1": 18.61,
+          "r1": 18.95,
+          "b2": 20.21,
+          "r2": 18.78,
+          "i": 18.22
+        },
+        "separation_from_historical_position_arcsec": 1.344,
+        "separation_from_gaia_primary_arcsec": 0.549,
+        "assessment": "Best astrometric match to the Gaia/PS1 optical source among the two adjacent USNO entries; PM estimate is low-precision and not independent of NOMAD."
+      },
+      {
+        "usno_b1": "0629-1065389",
+        "ra_deg": 291.394412,
+        "dec_deg": -27.032212,
+        "mean_plate_epoch": 1974.1,
+        "position_error_mas": {
+          "ra": 999,
+          "dec": 999
+        },
+        "proper_motion_masyr": {
+          "ra": 388,
+          "dec": -78
+        },
+        "proper_motion_error_masyr": {
+          "ra": 123,
+          "dec": 46
+        },
+        "fit_error_units_100mas": {
+          "ra": 9,
+          "dec": 9
+        },
+        "magnitudes": {
+          "b1": null,
+          "r1": 18.17,
+          "b2": 21.14,
+          "r2": null,
+          "i": 18.5
+        },
+        "separation_from_historical_position_arcsec": 4.992,
+        "separation_from_gaia_primary_arcsec": 5.109,
+        "separation_from_gaia_secondary_arcsec": 2.795,
+        "assessment": "This is the exact USNO-B1.0 identifier cited by Gontcharov. Its very large proper motion is not corroborated by nearby Gaia candidates and its positional errors are large; possible source confusion or spurious plate-based motion."
+      }
+    ],
+    "note": "The adjacent 0629-1065399 and 0629-1065389 records are distinct sources. They must not be conflated."
+  },
+  "nomad": {
+    "catalogue": "NOMAD-1, VizieR I/297/out",
+    "query_center_deg": {
+      "ra": 291.3958333333,
+      "dec": -27.0327777778
+    },
+    "radius_arcsec": 30,
+    "relevant_records": [
+      {
+        "nomad_id": "0629-1139799",
+        "usno_b1": "0629-1065399",
+        "ra_deg": 291.395525,
+        "dec_deg": -27.0330306,
+        "separation_from_historical_position_arcsec": 1.343,
+        "pmra_masyr": 24,
+        "pmra_error_masyr": 16,
+        "pmdec_masyr": 18,
+        "pmdec_error_masyr": 7,
+        "b_mag": 20.21,
+        "r_mag": 18.78,
+        "nearest_gaia_source_id": "6765778040549357696",
+        "gaia_separation_arcsec": 0.549
+      },
+      {
+        "nomad_id": "0629-1139789",
+        "usno_b1": "0629-1065389",
+        "ra_deg": 291.3944111,
+        "dec_deg": -27.0322111,
+        "separation_from_historical_position_arcsec": 4.997,
+        "pmra_masyr": 388,
+        "pmra_error_masyr": 123,
+        "pmdec_masyr": -78,
+        "pmdec_error_masyr": 46,
+        "b_mag": 21.14,
+        "r_mag": 18.17,
+        "nearest_gaia_source_id": "6765778040549360128",
+        "gaia_separation_arcsec": 2.795
+      }
+    ],
+    "independence_note": "NOMAD is a merged catalogue and these rows explicitly reference their USNO-B1.0 identifiers. For these entries, NOMAD and USNO-B1.0 are not independent confirmations of the same proper-motion measurement."
+  },
+  "key_identity_update": {
+    "leading_optical_crossmatch": "USNO-B1.0 0629-1065399 / NOMAD 0629-1139799 / Gaia DR3 6765778040549357696 / Pan-STARRS DR2 75562913955590531",
+    "paper_cited_neighbour": "USNO-B1.0 0629-1065389 / NOMAD 0629-1139789",
+    "interpretation": "The Gontcharov-cited USNO/NOMAD identifiers point to a distinct nearby source, not the closest Gaia/PS1 point source to the published candidate coordinate. Resolve the historical image and original catalogue cross-identification before assigning a unique optical counterpart."
+  },
+  "synchrotron_extrapolation_test": {
+    "model": "single unbroken power law S_nu proportional to nu^alpha",
+    "normalization": {
+      "frequency_mhz": 1420.7256,
+      "flux_jy": 100
+    },
+    "anchor": {
+      "wavelength_um": 100,
+      "frequency_hz": 2997924580000,
+      "flux_jy": 1.175,
+      "fqual": 3
+    },
+    "fitted_alpha": -0.58056013,
+    "implied_flux_at_iras_upper_limit_bands_jy": {
+      "60um": 0.8734566,
+      "25um": 0.5254191,
+      "12um": 0.3431209
+    },
+    "observed_iras_psc_upper_limits_jy": {
+      "60um": 0.4,
+      "25um": 0.3826,
+      "12um": 0.25
+    },
+    "predicted_to_limit_ratio": {
+      "60um": 2.18364,
+      "25um": 1.37329,
+      "12um": 1.37248
+    },
+    "verdict": "A single unbroken power law normalized to 1.175 Jy at 100 μm and 100 Jy at 1420.7256 MHz predicts fluxes above all three IRAS upper limits. This disfavors the simple extrapolation used to motivate the ~100 Jy estimate. Spectral curvature, distinct components or time variability could alter the conclusion, but would require additional evidence."
+  }
+}

@@ -1,0 +1,52 @@
+name: WOW IRAS Gaia DR3 cross-identification
+
+on:
+  workflow_dispatch:
+    inputs:
+      radius_arcmin:
+        description: Gaia DR3 cone radius in arcminutes
+        required: false
+        default: "2.0"
+  push:
+    branches:
+      - research/bootstrap-foundation
+    paths:
+      - "tools/query_iras_gaia_dr3.py"
+      - ".github/workflows/wow-iras-gaia-f3-4.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  gaia-crossmatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout research branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Query Gaia DR3 cone
+        run: |
+          RADIUS="${{ github.event.inputs.radius_arcmin || '2.0' }}"
+          python tools/query_iras_gaia_dr3.py --radius-arcmin "$RADIUS" > iras-gaia-dr3.json
+      - name: Validate result structure
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("iras-gaia-dr3.json").read_text())
+          assert data["status"] == "query_complete", data
+          assert data["catalog"] == "Gaia DR3 gaiadr3.gaia_source"
+          assert isinstance(data["sources"], list)
+          assert data["candidate_count"] == len(data["sources"])
+          print(f"Gaia DR3 rows returned: {data['candidate_count']}")
+          PY
+      - name: Upload Gaia query result
+        uses: actions/upload-artifact@v4
+        with:
+          name: wow-iras-gaia-dr3-${{ github.run_id }}
+          path: iras-gaia-dr3.json
+          retention-days: 30
