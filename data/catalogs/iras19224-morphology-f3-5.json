@@ -1,0 +1,122 @@
+{
+  "phase": "F3.5",
+  "analysis_date": "2026-12-27",
+  "reference_coordinate_deg": {
+    "ra": 291.3958333333,
+    "dec": -27.0327777778
+  },
+  "offsets_arcsec_convention": "east=(ra-ra0)*cos(dec0)*3600; north=(dec-dec0)*3600",
+  "iras_error_ellipse_95": {
+    "semi_major_arcsec": 27,
+    "semi_minor_arcsec": 18,
+    "position_angle_deg_east_of_north": 83
+  },
+  "sources": [
+    {
+      "id": "IRAS_PSC_19224-2707",
+      "ra_deg": 291.394073,
+      "dec_deg": -27.032682,
+      "east_arcsec": -5.64484,
+      "north_arcsec": 0.3448,
+      "separation_from_published_arcsec": 5.65536
+    },
+    {
+      "id": "Gaia_DR3_6765778040549357696",
+      "ra_deg": 291.39558064018246,
+      "dec_deg": -27.033174746062993,
+      "east_arcsec": -0.81031,
+      "north_arcsec": -1.42909,
+      "separation_from_published_arcsec": 1.64283
+    },
+    {
+      "id": "Gaia_DR3_6765778040549360128",
+      "ra_deg": 291.3935479352,
+      "dec_deg": -27.0323191388,
+      "east_arcsec": -7.32856,
+      "north_arcsec": 1.6511,
+      "separation_from_published_arcsec": 7.51226
+    },
+    {
+      "id": "USNO-B1.0_0629-1065399",
+      "ra_deg": 291.395525,
+      "dec_deg": -27.033031,
+      "east_arcsec": -0.98873,
+      "north_arcsec": -0.9116,
+      "separation_from_published_arcsec": 1.34484
+    },
+    {
+      "id": "USNO-B1.0_0629-1065389",
+      "ra_deg": 291.394412,
+      "dec_deg": -27.032212,
+      "east_arcsec": -4.55777,
+      "north_arcsec": 2.0368,
+      "separation_from_published_arcsec": 4.99219
+    },
+    {
+      "id": "AllWISE_J192534.81-270157.6",
+      "ra_deg": 291.3950428,
+      "dec_deg": -27.0326915,
+      "east_arcsec": -2.53499,
+      "north_arcsec": 0.3106,
+      "separation_from_published_arcsec": 2.55395
+    }
+  ],
+  "pairwise_separations_arcsec": {
+    "Gaia_primary_USNO_1065399": 0.54738,
+    "Gaia_primary_USNO_1065389": 5.1045,
+    "USNO_1065399_USNO_1065389": 4.62938,
+    "Gaia_primary_AllWISE": 2.4497,
+    "Gaia_primary_IRAS_PSC": 5.14969,
+    "Gaia_primary_Gaia_secondary": 7.20938
+  },
+  "ellipse_test": {
+    "Gaia_primary": {
+      "major_offset_arcsec": 4.58231,
+      "minor_offset_arcsec": 2.34984,
+      "q": 0.21412,
+      "inside": true
+    },
+    "Gaia_secondary": {
+      "major_offset_arcsec": -1.51197,
+      "minor_offset_arcsec": -1.50176,
+      "q": 0.10048,
+      "inside": true
+    },
+    "USNO_1065399": {
+      "major_offset_arcsec": 4.46829,
+      "minor_offset_arcsec": 1.81447,
+      "q": 0.19378,
+      "inside": true
+    },
+    "USNO_1065389": {
+      "major_offset_arcsec": 1.28517,
+      "minor_offset_arcsec": -1.54691,
+      "q": 0.09824,
+      "inside": true
+    },
+    "AllWISE": {
+      "major_offset_arcsec": 3.0825,
+      "minor_offset_arcsec": 0.41294,
+      "q": 0.11645,
+      "inside": true
+    }
+  },
+  "image_scale": {
+    "original_paper_figure_width_arcsec": 59.27,
+    "original_paper_figure_height_arcsec": 51.09,
+    "scale_bar_arcsec": 5,
+    "claimed_feature_diameter_arcsec": 10,
+    "feature_as_scale_bar_lengths": 2,
+    "feature_fraction_of_frame_width": 0.1687,
+    "feature_fraction_of_frame_height": 0.1957,
+    "DSS1_sampling_arcsec_per_pixel": 1.7,
+    "DSS2_sampling_arcsec_per_pixel": 1,
+    "ten_arcsec_pixels_DSS1": 5.882,
+    "ten_arcsec_pixels_DSS2": 10,
+    "Gaia_USNO_5399_pixels_DSS1": 0.322,
+    "Gaia_USNO_5399_pixels_DSS2": 0.547
+  },
+  "morphology_status": "unresolved_not_confirmed",
+  "original_mama_image_retrieved": false,
+  "visualizations_are_catalogue_astrometry_not_observed_pixels": true
+}
